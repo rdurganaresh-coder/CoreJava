@@ -1,0 +1,33 @@
+
+=== 1. Static method reference  Class::staticMethod ===
+lambda ≡ ReferenceUtil::isHorror (15000)                   true ✔
+Integer::parseInt                                          42 ✔
+
+=== 2. Bound instance method reference  object::method ===
+util::isClassic (500 < 1000)                               true ✔
+this::greet style                                          "Hello, Ana" ✔
+bound to a captured String                                 "pre-fix" ✔
+
+=== 3. Unbound instance method reference  Class::instanceMethod ===
+Trade::isBigTrade on a Trade argument                      true ✔
+String::compareToIgnoreCase with two args                  0 ✔
+Movie::name in a stream                                    [Fiddler On The Roof, Sound of Music, Ben-Hur] ✔
+Comparator.comparing(Trade::quantity).reversed()           [4, 3, 2, 1] ✔
+
+=== 4. Constructor reference  Class::new (advancedlambdas/Employee) ===
+Emp::new → Emp(int)                                        "unnamed" ✔
+Emp::new → Emp(int, String)                                "Ravi" ✔
+Supplier from a no-arg constructor                         "x" ✔
+
+=== 5. Array constructor reference  Type[]::new (ArrayReferences) ===
+size -> new String[size] ≡ String[]::new                   true ✔
+Trade[]::new                                               5 ✔
+stream.toArray(String[]::new) gives a typed array          [Gods Must Be Crazy, Fiddler On The Roof] ✔
+int[]::new                                                 "[0, 0]" ✔
+
+=== 6. Gotcha: a bound receiver is evaluated when the reference is created ===
+missing::isClassic throws NPE at creation                  threw NullPointerException ✔
+the equivalent lambda is created fine                      true ✔
+…and throws NPE only when invoked                          threw NullPointerException ✔
+
+checks passed: 19, failed: 0  ✔ ALL OK

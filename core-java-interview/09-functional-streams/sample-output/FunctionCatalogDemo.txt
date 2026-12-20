@@ -1,0 +1,52 @@
+
+=== 1. Predicate: test, and, or, negate, isEqual (Predicates) ===
+cancelled.and(big)                                         [2] ✔
+isNew.or(pending)                                          [3, 4] ✔
+isNew.or(pending).and(big): left to right                  [3, 4] ✔
+isNew.negate()                                             [1, 2, 4] ✔
+Predicate.isEqual uses equals() (record equality)          true ✔
+bonusEligible (ratings > 10)                               [Harry Barry, Ram Nivas] ✔
+triage: serious factor 5 > 3                               true ✔
+
+=== 2. Function: apply, andThen, compose, identity (Functions) ===
+String → Movie                                             "Mission Impossible" ✔
+trade finder: loop ≡ stream                                Trade[id=3, instrument=IBM, quantity=3000000, status=NEW] ✔
+bookFinder.andThen(rankFinder)                             1 ✔
+rankFinder.compose(bookFinder): same pipeline              1 ✔
+andThen: interest first, then factor → 10*2+10             30 ✔
+compose: factor first, then interest → (10+10)*2           40 ✔
+Function.identity()                                        "LAMBDAS" ✔
+
+=== 3. Consumer: accept and chained andThen (Consumers) ===
+chained consumers run in order                             [Auditing Mission Impossible, Persisting Mission Impossible, Distributing Mission Impossible] ✔
+
+=== 4. Supplier: lazy factories (Suppliers) ===
+supplier produces on get()                                 [Orange Juice, Pineapple, Custard Apple] ✔
+constructor-ref supplier: a new object each call           true ✔
+
+=== 5. Two-argument functions (BiFunctions, BiPredicates, BiConsumers) ===
+BiFunction (emp, manager) → assistant                      "PA of Sarah James" ✔
+BiFunction.andThen(Function)                               17 ✔
+BiPredicate and / or / negate                              "true,true,false" ✔
+BiPredicate from an unbound method ref                     true ✔
+BiConsumer.andThen gets the same two arguments             "Harry Barry bonus 15%; Harry Barry hike 15%" ✔
+
+=== 6. Operators: same input and output type (Primitives) ===
+UnaryOperator                                              "IBM" ✔
+BinaryOperator sum 30000 + 44000                           74000 ✔
+BinaryOperator.maxBy as a reducer                          4 ✔
+
+=== 7. Primitive specialisations: no boxing (SpecialisedFunctions) ===
+IntPredicate / DoublePredicate / LongPredicate             "false,true,false" ✔
+Int/Double/LongConsumer                                    "int 10; double 20.5; long 100" ✔
+getAsInt / getAsDouble / getAsLong                         "2,3.141592653589793,100" ✔
+DoubleFunction / LongFunction / IntFunction                "PI is 3.14,10,APPL" ✔
+conversion functions                                       "42,3,5000000000" ✔
+Double/Int/LongUnaryOperator on 10                         "0.1,1000,20" ✔
+
+=== 8. Home-made interfaces vs the JDK ones (RecurringFunctions) ===
+Tester<T> ≡ Predicate<T>                                   true ✔
+Producer<T> ≡ IntFunction<T>                               Trade[id=1, instrument=GOOG, quantity=200000, status=CANCEL] ✔
+Seeder ≡ Function<String, List<String>>                    [db.url, db.user] ✔
+
+checks passed: 34, failed: 0  ✔ ALL OK

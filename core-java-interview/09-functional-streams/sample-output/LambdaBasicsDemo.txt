@@ -1,0 +1,46 @@
+
+=== 1. Anonymous class → lambda → method reference (Runnables) ===
+all three styles ran the same body                         [Running errands!, Running errands!, Running errands!] ✔
+anonymous class compiles to its own .class file            true ✔
+lambda is NOT an anonymous class (hidden class)            false ✔
+
+=== 2. Custom functional interface vs Predicate (TradableLambda) ===
+Tradable: big trade (15M)                                  true ✔
+Tradable: cancelled                                        false ✔
+Tradable: new or unknown (block body)                      true ✔
+Predicate<Trade> replaces Tradable<Trade>                  true ✔
+…and adds and/or/negate for free                           false ✔
+
+=== 3. Lambda syntax forms (DissectingLambda, LambdaTasters) ===
+expression / no-parens / typed / block give one answer     [false, false, false, false] ✔
+isRisky via method reference (15M > 5M)                    true ✔
+no-arg lambda (Quote)                                      "Hello, Lambdas!" ✔
+one-arg lambda (Instrument)                                "APPLE" ✔
+two-arg lambda (TradeMerger)                               30000000 ✔
+s -> greet(s) ≡ this::greet                                true ✔
+
+=== 4. A lambda that returns a value and throws (Examples: Callable) ===
+Callable returns the trade                                 "GOOGLE" ✔
+…after running the block body                              [encrypt, persist] ✔
+
+=== 5. @FunctionalInterface with a default method (Finder) ===
+lambda implements the one abstract method                  "result for java" ✔
+default method still available on the lambda               "Search criteria:" ✔
+@FunctionalInterface is retained at runtime                true ✔
+
+=== 6. Capturing variables (CapturingLambda, EffectivelyFinalLambda) ===
+lambda reads an instance field                             "Howdy, Ravi" ✔
+lambda captures an effectively final local                 "Main Name" ✔
+mutating through a captured array holder                   2 ✔
+
+=== 7. 'this' in a lambda vs an anonymous class (LambdaAnonymousScope) ===
+lambda: this == enclosing instance                         true ✔
+anonymous class: this == the anonymous object              true ✔
+super / this / static from a lambda (LambdaThisStaticSuperAccess) "superVariableName|instanceVariableName|staticVariableName" ✔
+
+=== 8. Intersection types & serializable lambdas (IntersectionTypes) ===
+cast adds a marker interface                               true ✔
+plain lambda is not Serializable                           false ✔
+(Ball & Serializable) survives a serialization round trip  "Bouncing serializable ball" ✔
+
+checks passed: 28, failed: 0  ✔ ALL OK

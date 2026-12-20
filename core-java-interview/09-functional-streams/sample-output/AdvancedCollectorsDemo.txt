@@ -1,0 +1,40 @@
+
+=== 1. collect(supplier, accumulator, combiner) (CustomCollector) ===
+three-function collect                                     "GOOG,APPL,IBM,IBM," ✔
+same result in parallel: the combiner merges partial builders "GOOG,APPL,IBM,IBM," ✔
+modern equivalent: map + joining (no trailing comma)       "GOOG,APPL,IBM,IBM" ✔
+Collector.of with a finisher                               9200000 ✔
+
+=== 2. groupingBy (GroupingAndPartitioning) ===
+by department                                              "{Finance=[Harry Barry], IT=[Hasro Biko], Marketing=[John Bhaijan, Kirk Carlos], Strategy=[Ram Nivas]}" ✔
+by city                                                    "{Hyderabad=[John Bhaijan], London=[Harry Barry, Ram Nivas], New York=[Hasro Biko, Kirk Carlos]}" ✔
+two levels: department → city                              "{Hyderabad=[John Bhaijan], New York=[Kirk Carlos]}" ✔
+groupingBy + counting                                      "{Hyderabad=1, London=2, New York=2}" ✔
+
+=== 3. partitioningBy (GroupingAndPartitioning) ===
+executives vs the rest                                     "{false=[Hasro Biko, Kirk Carlos], true=[Harry Barry, Ram Nivas, John Bhaijan]}" ✔
+partition, then group by department                        "{IT=[Hasro Biko], Marketing=[Kirk Carlos]}" ✔
+multi-level partition: executive → senior                  "{false={false=[Hasro Biko], true=[Kirk Carlos]}, true={false=[], true=[Harry Barry, Ram Nivas, John Bhaijan]}}" ✔
+partitioningBy always has BOTH keys, even when one is empty [] ✔
+
+=== 4. Statistics, range, rangeClosed (Stats) ===
+summarizingInt: count, sum, min, avg, max in ONE pass      "IntSummaryStatistics{count=4, sum=9200000, min=200000, average=2300000.000000, max=4000000}" ✔
+IntStream.range(10, 20): end exclusive                     10 ✔
+IntStream.rangeClosed(10, 20): end inclusive               11 ✔
+max / min / average of 10..20                              "20,10,15.0" ✔
+…or all of them from one stream                            "20,10,15.0" ✔
+
+=== 5. Parallel streams (ParallelStreams, ParallelStreamsFeature) ===
+serial == parallel for an associative reduce               9000000 ✔
+stream().parallel() ≡ parallelStream()                     3 ✔
+threads used (machine dependent)                           [ForkJoinPool.commonPool-worker-N, main]
+new ForkJoinPool(10).getParallelism() (howManyThreads)     10 ✔
+setting the property AFTER the pool exists has no effect   1 ✔
+a parallel stream started inside a custom pool runs in that pool true ✔
+
+=== 6. Measuring serial vs parallel (PerformanceMeasurement) ===
+same total either way                                      104950 ✔
+serial time  (100 trades, single run)                      "612 µs"
+parallel time (100 trades, single run)                     "588 µs"
+
+checks passed: 23, failed: 0  ✔ ALL OK

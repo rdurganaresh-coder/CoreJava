@@ -1,0 +1,29 @@
+
+=== 1. Default and static methods (Diner) ===
+class inherits the defaults                                "Cappuccino with Eggs, Sausages, Beans and a Toast" ✔
+lambda implements only order(); defaults come along        "Breakfast on its way for Mr Harry + Cappuccino" ✔
+behaviour passed as an argument                            "Breakfast on its way for Mr Harry" ✔
+static method called on the interface name                 "Thank you for your custom, see you next time!" ✔
+static interface methods are NOT inherited by implementers false ✔
+
+=== 2. Static + default in one interface (Component) ===
+abstract via lambda                                        "Engine" ✔
+default via the instance                                   "Default Component" ✔
+static via Component.getRegion()                           "United Kingdom" ✔
+
+=== 3. Resolving conflicts (InheritanceRules, InheritanceRules2) ===
+rule 1, class wins over an interface default               "Clinic's own method" ✔
+rule 2, sub-interface wins (GeneralPhysician extends Specialist) "Patient is being operated by a general physician" ✔
+rule 3a, unrelated defaults: override it yourself          "Patient operated" ✔
+rule 3b, …or choose one with Doctor.super.operate()        "Patient is being operated by a general physician" ✔
+
+=== 4. Inheriting behaviour from several interfaces (InheritingBehaviour) ===
+Engine.super.make() + Vehicle.super.model()                "DEFAULT MAKE:DEFAULT MODEL" ✔
+
+=== 5. Functional interfaces in the book's hospital model (Interfaces) ===
+general admittance                                         "General ward admitted patient 7" ✔
+emergency admittance (serious factor 5 > 3)                "A&E for patient 7" ✔
+Factory works without @FunctionalInterface                 "DEFAULT MAKE:DEFAULT MODEL" ✔
+…but the annotation makes the compiler enforce it          false ✔
+
+checks passed: 17, failed: 0  ✔ ALL OK

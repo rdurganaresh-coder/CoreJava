@@ -3,7 +3,7 @@
 One Maven project, 18 modules, ordered from your first day with Java to architect-level interviews:
 
 * **71 in-depth chapters** with diagrams (Mermaid + ASCII), about 10,000 lines of notes
-* **140 runnable programs** that print ✔/✘ checks, so the output proves every claim (real output in each module's `sample-output/`)
+* **146 runnable programs** that print ✔/✘ checks, so the output proves every claim (real output in each module's `sample-output/`)
 * **from-scratch implementations of JDK internals**: String, StringBuilder, BigInteger, Optional, a lazy stream engine, LambdaMetafactory usage, a DI container, an AOP proxy framework, a JSON serializer, a mini JVM, a mini garbage collector, a custom class loader, plus 16 collections (HashMap with treeification…) and 11 concurrency classes (AQS, ThreadPoolExecutor, CompletableFuture, virtual threads…)
 * **JUnit 5 tests** that compare those implementations against the JDK on random input
 * **interview banks by level**, 50 verified "what's the output?" puzzles (plus 48 concurrency puzzles), coding problems, LLD, and study plans
@@ -42,7 +42,7 @@ flowchart LR
 | 06 | [exceptions](06-exceptions/README.md) | L1 | 11 exceptions |
 | 07 | [generics](07-generics/README.md) | L2 | 12 generics |
 | 08 | [enums-annotations-reflection](08-enums-annotations-reflection/README.md) | L2 | 13 enums · 14 annotations & reflection |
-| 09 | [functional-streams](09-functional-streams/README.md) | L2 | 15 lambdas · 16 streams · 17 Optional |
+| 09 | [functional-streams](09-functional-streams/README.md) | L2 | 15 lambdas · 16 streams · 17 Optional · AllAboutLambdas book examples (6 programs) |
 | 10 | [io-nio-serialization](10-io-nio-serialization/README.md) | L2 | 19 I/O & NIO · 20 serialization |
 | 11 | [date-time](11-date-time/README.md) | L2 | 21 java.time |
 | 12 | [modern-java](12-modern-java/README.md) | L2 | 18 records, sealed, patterns · 22 Java 8 → 28 |
