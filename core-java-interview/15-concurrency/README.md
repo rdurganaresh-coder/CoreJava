@@ -33,6 +33,8 @@ Code targets **Java 21**. Features from JDK 22–28 (scoped values, structured c
 | 19 | [Interview Questions](notes/19-Interview-Questions.md) | **48 verified tricky outputs** and 90 Q&A (0–8 years) |
 | 20 | [Senior / 10+ Years](notes/20-Senior-10-Plus-Years.md) | 66 deep questions: internals, JMM, performance, system design, production incidents, Java 21–28 |
 | 21 | [Timeline Java 1.0 → 28](notes/21-Modern-Concurrency-Timeline.md) | every concurrency feature by version |
+| — | [concurrency-in-practice review](notes/Concurrency-In-Practice-Review.md) | the three ported examples: every bug, how each is reproduced, and the fixes |
+| — | [100-Java-Concurrency-questions, ported](notes/Ported-100-Java-Concurrency-Questions.md) | bounded blocking queue, a minimal thread pool, cache sizes, false sharing: bugs fixed |
 
 ## 💻 Code
 
@@ -57,6 +59,10 @@ src/main/java/com/javaprep/concurrency/
 │   FizzBuzzMultithreaded, DiningPhilosophers (4 strategies), ProducerConsumerVariants (4 ways),
 │   ReadersWriters, BankTransfer, ParallelMergeSort, ConcurrentWebCrawler, TokenBucketRateLimiter,
 │   ThreadSafeSingletons (6 ways), Memoizer, ParallelMatrixMultiply
+├── practice/       ← concurrency-in-practice examples as "find the bug" reviews (original vs fixed)
+│   ThreadStatesWalkthrough, PhilosophersReview, ProducerConsumerReview
+├── questions100/   ← ported from 100-Java-Concurrency-questions (fixed): BoundedBlockingQueue,
+│   PoorManThreadExecutor, Questions100Demo, CacheAndFalseSharing (cache levels, false sharing)
 └── interview/
     TrickyOutputs           ← 48 deterministic "what's the output?" puzzles
 sample-output/      ← the real console output of every program (Java 21, 2-core machine)
@@ -67,6 +73,7 @@ sample-output/      ← the real console output of every program (Java 21, 2-cor
 mvn -pl 15-concurrency -am test                                                     # JUnit: every custom implementation's self-checks
 mvn -q -pl 15-concurrency exec:java -Dexec.mainClass=com.javaprep.concurrency.demos.<DemoName>
 mvn -q -pl 15-concurrency exec:java -Dexec.mainClass=com.javaprep.concurrency.custom.<ClassName>
+mvn -q -pl 15-concurrency exec:java -Dexec.mainClass=com.javaprep.concurrency.practice.<ClassName>
 ```
 `MyVirtualThreads` uses `jdk.internal.vm.Continuation`; the module's POM already passes `--add-exports java.base/jdk.internal.vm=ALL-UNNAMED` to javac and surefire. For `exec:java`, export it with `MAVEN_OPTS="--add-exports java.base/jdk.internal.vm=ALL-UNNAMED"`.
 

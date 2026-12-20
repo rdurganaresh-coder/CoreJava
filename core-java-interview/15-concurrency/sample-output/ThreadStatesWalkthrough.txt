@@ -1,0 +1,22 @@
+
+=== 1. The six states, each reached deterministically ===
+after new Thread(...)                                      NEW ✔
+spinning on a flag                                         true ✔
+inside Thread.sleep(10_000)                                true ✔
+inside monitor.wait()                                      true ✔
+entering synchronized while main holds the monitor         true ✔
+waiting on a CountDownLatch is WAITING too                 true ✔
+after run() returns                                        TERMINATED ✔
+start() twice                                              threw IllegalThreadStateException ✔
+
+=== 2. Pitfall in the original: synchronized on a String literal ===
+"object" literal here == literal in another class          true ✔
+…and blocks our thread: it is the same monitor             true ✔
+
+=== 3. wait/notify rules the original relied on ===
+wait() without holding the monitor                         threw IllegalMonitorStateException ✔
+notifyAll() without holding the monitor                    threw IllegalMonitorStateException ✔
+a notify sent before wait() is lost: still WAITING         true ✔
+interrupt ends the wait; the flag is CLEARED when the exception is thrown false ✔
+
+checks passed: 14, failed: 0  ✔ ALL OK

@@ -3,7 +3,7 @@
 One Maven project, 18 modules, ordered from your first day with Java to architect-level interviews:
 
 * **71 in-depth chapters** with diagrams (Mermaid + ASCII), about 10,000 lines of notes
-* **146 runnable programs** that print ✔/✘ checks, so the output proves every claim (real output in each module's `sample-output/`)
+* **151 runnable programs** that print ✔/✘ checks, so the output proves every claim (real output in each module's `sample-output/`)
 * **from-scratch implementations of JDK internals**: String, StringBuilder, BigInteger, Optional, a lazy stream engine, LambdaMetafactory usage, a DI container, an AOP proxy framework, a JSON serializer, a mini JVM, a mini garbage collector, a custom class loader, plus 16 collections (HashMap with treeification…) and 11 concurrency classes (AQS, ThreadPoolExecutor, CompletableFuture, virtual threads…)
 * **JUnit 5 tests** that compare those implementations against the JDK on random input
 * **interview banks by level**, 50 verified "what's the output?" puzzles (plus 48 concurrency puzzles), coding problems, LLD, and study plans
@@ -48,7 +48,7 @@ flowchart LR
 | 12 | [modern-java](12-modern-java/README.md) | L2 | 18 records, sealed, patterns · 22 Java 8 → 28 |
 | 13 | [memory-gc-classloading](13-memory-gc-classloading/README.md) | L3 | 23 memory & GC · 24 class loading & modules |
 | 14 | [collections](14-collections/README.md) | L3 | 21 chapters: every collection, internals, treeification, interview banks |
-| 15 | [concurrency](15-concurrency/README.md) | L3 | 21 chapters: threads → virtual threads & structured concurrency |
+| 15 | [concurrency](15-concurrency/README.md) | L3 | 21 chapters: threads → virtual threads & structured concurrency · concurrency-in-practice bug reviews (3 programs) · ported examples (see [PORTED-SOURCES.md](PORTED-SOURCES.md)) |
 | 16 | [design-patterns](16-design-patterns/README.md) | L3 | 25 SOLID + 23 GoF patterns, LLD |
 | 17 | [interview-prep](17-interview-prep/README.md) | L4 | 26 questions by level · 27 tricky outputs · 28 coding problems · 29 study plan |
 

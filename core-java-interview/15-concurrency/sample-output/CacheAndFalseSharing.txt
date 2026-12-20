@@ -1,0 +1,22 @@
+
+=== 1. Cache sizes from /sys (L1CacheSize, L2CacheSize) ===
+L1 Data                                                    "48K"
+L1 Instruction                                             "64K"
+L2 Unified                                                 "2048K"
+L3 Unified                                                 "516096K"
+an L1 Data cache is reported                               true ✔
+
+=== 2. Working set vs cache (ExperimentalCacheSizes, redone) ===
+random dependent reads, 16 KiB array                       "2.0 ns/read"
+random dependent reads, 256 KiB array                      "4.2 ns/read"
+random dependent reads, 4096 KiB array                     "58.5 ns/read"
+random dependent reads, 65536 KiB array                    "176.8 ns/read"
+the walk visits every slot exactly once per cycle (Sattolo) true ✔
+
+=== 3. False sharing (FalseSharingBenchmark, Point vs padded) ===
+adjacent fields: both counters correct                     100000000 ✔
+padded fields: both counters correct                       100000000 ✔
+x and y on ONE cache line                                  "3348 ms"
+x and y on SEPARATE cache lines                            "446 ms"
+
+checks passed: 4, failed: 0  ✔ ALL OK

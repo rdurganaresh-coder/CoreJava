@@ -1,0 +1,37 @@
+
+=== 1. BoundedBlockingQueue: the original tests ===
+11 concurrent add(): 10 succeed, 1 throws 'Queue is full'  "10/1 size 10" ✔
+11 concurrent offer(): 10 true, 1 false                    "10/1" ✔
+11 concurrent remove() on 10: 10 succeed, 1 throws         "10/1 size 0" ✔
+11 concurrent poll() on 10: 10 values, 1 null              "10/1" ✔
+offer(x, 10 ms) on a full queue → false                    false ✔
+poll(10 ms) on an empty queue → null                       null ✔
+10,000 put() vs 10,000 take(): all delivered, queue empty  "10000 / 0" ✔
+
+=== 2. BoundedBlockingQueue: the fixed bugs ===
+timed offer woken while still full keeps waiting, then false [false] ✔
+…and waited the full timeout (original returned at once)   true ✔
+addAll of 20 into a capacity-10 queue (original accepted all 20) threw IllegalStateException ✔
+…and stopped at the limit                                  "10 / remaining 0" ✔
+offer(null)                                                threw NullPointerException ✔
+drainTo(list, 3)                                           "3 → [0, 1, 2]" ✔
+drainTo(itself)                                            threw IllegalArgumentException ✔
+iterator is a snapshot (no CME while modifying)            true ✔
+
+=== 3. PoorManThreadExecutor: the original tests ===
+sum of word lengths via submit(Callable).get()             128 ✔
+shutdown() then awaitTermination(1 s)                      true ✔
+every queued task ran before the workers stopped           36 ✔
+isShutdown / isTerminated                                  "true/true" ✔
+exceptions are kept in each Future (ExecutionException)    18 ✔
+not shut down by default                                   false ✔
+
+=== 4. PoorManThreadExecutor: the fixed bugs ===
+shutdown() wakes IDLE workers (original: hung forever)     true ✔
+execute() after shutdown is rejected (original accepted it) threw RejectedExecutionException ✔
+5 tasks threw Errors: both workers still alive (original: pool died) "still working, live 2" ✔
+failures counted                                           5 ✔
+shutdownNow() returns the 3 tasks that never started       3 ✔
+…and interrupts the running ones                           true ✔
+
+checks passed: 27, failed: 0  ✔ ALL OK
