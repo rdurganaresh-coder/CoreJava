@@ -35,6 +35,7 @@ Code targets **Java 21**. Features from JDK 22–28 (scoped values, structured c
 | 21 | [Timeline Java 1.0 → 28](notes/21-Modern-Concurrency-Timeline.md) | every concurrency feature by version |
 | — | [concurrency-in-practice review](notes/Concurrency-In-Practice-Review.md) | the three ported examples: every bug, how each is reproduced, and the fixes |
 | — | [100-Java-Concurrency-questions, ported](notes/Ported-100-Java-Concurrency-Questions.md) | bounded blocking queue, a minimal thread pool, cache sizes, false sharing: bugs fixed |
+| — | [fork-and-join-examples, ported](notes/Ported-Fork-And-Join-Examples.md) | RecursiveTask/Action, Spliterator splitting, CountedCompleter ×3: bugs fixed |
 
 ## 💻 Code
 
@@ -63,6 +64,8 @@ src/main/java/com/javaprep/concurrency/
 │   ThreadStatesWalkthrough, PhilosophersReview, ProducerConsumerReview
 ├── questions100/   ← ported from 100-Java-Concurrency-questions (fixed): BoundedBlockingQueue,
 │   PoorManThreadExecutor, Questions100Demo, CacheAndFalseSharing (cache levels, false sharing)
+├── forkjoin/       ← ported from fork-and-join-examples (fixed): ForkJoinExamples, one problem six ways
+│   (RecursiveTask, RecursiveAction, Spliterator, 3 CountedCompleter styles)
 └── interview/
     TrickyOutputs           ← 48 deterministic "what's the output?" puzzles
 sample-output/      ← the real console output of every program (Java 21, 2-core machine)

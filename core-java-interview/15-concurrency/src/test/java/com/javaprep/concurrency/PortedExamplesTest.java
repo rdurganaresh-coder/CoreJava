@@ -1,6 +1,7 @@
 package com.javaprep.concurrency;
 
 import com.javaprep.common.Check;
+import com.javaprep.concurrency.forkjoin.ForkJoinExamples;
 import com.javaprep.concurrency.questions100.CacheAndFalseSharing;
 import com.javaprep.concurrency.questions100.Questions100Demo;
 import org.junit.jupiter.api.Test;
@@ -24,4 +25,7 @@ class PortedExamplesTest {
     // ---- 100-Java-Concurrency-questions-master ----
     @Test void questions100Demo() throws Exception { assertNoFailures(Questions100Demo.class); }
     @Test void cacheAndFalseSharing() throws Exception { assertNoFailures(CacheAndFalseSharing.class); }
+
+    // ---- fork-and-join-examples ----
+    @Test void forkJoinExamples() throws Exception { assertNoFailures(ForkJoinExamples.class); }
 }

@@ -1,0 +1,33 @@
+
+=== 0. The problem (CalcUtil) ===
+19! (BigInteger: overflows long at 21!)                    121645100408832000 ✔
+0! and 1! are 1                                            2 ✔
+sum of 3! .. 19! (sequential)                              128425485935180310
+
+=== 1. RecursiveTask: fork / compute / join (RecursiveTaskExample) ===
+pool.invoke(new SumTask(list))                             128425485935180310 ✔
+same result on a custom 3-thread pool                      128425485935180310 ✔
+
+=== 2. RecursiveAction + invokeAll (RecursiveActionExample) ===
+all 17 factorials computed                                 17 ✔
+10! = 3628800                                              3628800 ✔
+threads that ran leaves (machine dependent)                [ForkJoinPool.commonPool-worker-N]
+
+=== 3. RecursiveAction over a Spliterator (RecursiveActionSpliteratorExample) ===
+ArrayList spliterator: every element visited once          "17/17" ✔
+trySplit() == null: falls back to sequential (original threw NPE) 17 ✔
+
+=== 4. CountedCompleter: two children + tryComplete (CountedCompleterExample) ===
+invoke() returns after the WHOLE tree completed            17 ✔
+onCompletion on the root fires exactly once                [root completed, total = 17] ✔
+
+=== 5. CountedCompleter: fork one half, keep the other (CountedCompleterExample2) ===
+sum via propagateCompletion()                              128425485935180310 ✔
+
+=== 6. CountedCompleter: fixed-size chunks (CountedCompleterExample3) ===
+sum via chunks of 5                                        128425485935180310 ✔
+
+=== 7. The same in one line ===
+in.parallelStream().map(factorial).reduce(ZERO, add)       128425485935180310 ✔
+
+checks passed: 13, failed: 0  ✔ ALL OK

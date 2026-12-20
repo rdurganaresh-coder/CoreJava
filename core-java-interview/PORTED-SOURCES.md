@@ -13,6 +13,7 @@ Source folder: `D:\CoreJava-AllInOne\corejava-part1-main\CoreJava-Part1-main` (3
 | AllAboutLambdas-master (Konda) | 09-functional-streams · `allaboutlambdas` | 6 | [notes](09-functional-streams/notes/AllAboutLambdas-Examples.md) |
 | concurrency-in-practice-master (vlsidlyarevich) | 15-concurrency · `practice` | 3 | [notes](15-concurrency/notes/Concurrency-In-Practice-Review.md) |
 | 100-Java-Concurrency-questions-master (arteam) | 15-concurrency · `questions100` | 2 (+2 fixed classes) | [notes](15-concurrency/notes/Ported-100-Java-Concurrency-Questions.md) |
+| fork-and-join-examples (logicbig) | 15-concurrency · `forkjoin` | 1 | [notes](15-concurrency/notes/Ported-Fork-And-Join-Examples.md) |
 
 ## Planned (CoreJava-Part1-main)
 
@@ -26,7 +27,7 @@ Source folder: `D:\CoreJava-AllInOne\corejava-part1-main\CoreJava-Part1-main` (3
 | 6 | core-java-master11 | by topic | ⏳ |
 | 7 | CoreJava_Modules | 13-memory-gc-classloading (modules) / by topic | ⏳ |
 | 8 | CoreJava-develop | by topic | ⏳ |
-| 9 | fork-and-join-examples | 15-concurrency | ⏳ |
+| 9 | fork-and-join-examples | 15-concurrency | ✅ |
 | 10 | fucking-java-concurrency-master | 15-concurrency | ⏳ |
 | 11 | High-Performance-with-Java-main | 13-memory-gc-classloading / 15-concurrency | ⏳ |
 | 12 | java-17-for-absolute-beginners-main | 02-language-basics … 12-modern-java | ⏳ |
