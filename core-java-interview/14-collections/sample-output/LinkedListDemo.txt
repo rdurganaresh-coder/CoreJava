@@ -1,0 +1,57 @@
+initial                            [B, C, D]
+
+===== List methods =====
+add(E)                             [B, C, D, E]
+add(2, X)                          [B, C, X, D, E]
+get(2)                             X
+set(2, Y) returned                 X -> [B, C, Y, D, E]
+indexOf(D)                         3
+contains(Y)                        true
+remove(2) returned                 Y -> [B, C, D, E]
+remove("E")                        true -> [B, C, D]
+
+===== Deque: head (first) =====
+addFirst(A)                        [A, B, C, D]
+offerFirst(0)                      [0, A, B, C, D]
+getFirst()                         0
+peekFirst()                        0
+removeFirst()                      0 -> [A, B, C, D]
+pollFirst()                        A -> [B, C, D]
+
+===== Deque: tail (last) =====
+addLast(Z)                         [B, C, D, Z]
+offerLast(Z2)                      [B, C, D, Z, Z2]
+getLast()                          Z2
+peekLast()                         Z2
+removeLast()                       Z2 -> [B, C, D, Z]
+pollLast()                         Z -> [B, C, D]
+
+===== Queue (FIFO) =====
+offer 1,2 add 3                    [1, 2, 3]
+peek()                             1
+element()                          1
+poll()                             1 -> [2, 3]
+remove()                           2 -> [3]
+
+===== Stack (LIFO) =====
+push 1,2,3                         [3, 2, 1]
+peek()                             3
+pop()                              3 -> [2, 1]
+
+===== Empty-list behaviour =====
+poll() on empty                    null
+peekLast() on empty                null
+removeFirst() on empty             NoSuchElementException
+
+===== Occurrence removal & iterators =====
+removeFirstOccurrence(a)           [b, a, c, a]
+removeLastOccurrence(a)            [b, a, c]
+descendingIterator()               cab
+reversed() (Java 21)               [c, a, b]
+
+===== O(1) insert via ListIterator =====
+insert after b                     [b, b+, a, c]
+
+===== Timing: get(i) loop vs iterator (n=20_000) =====
+index loop (O(n^2))                137 ms
+for-each   (O(n))                  1 ms

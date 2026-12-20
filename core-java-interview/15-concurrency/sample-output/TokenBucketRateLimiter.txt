@@ -1,0 +1,2 @@
+8 threads hammering for 1.00 s: granted 248 (max allowed 250 = burst 50 + 200/s), denied 3,844,989 ✔
+per-user limiter (burst 3): A✓ A✓ A✓ A✗ A✗ B✓  ← alice limited after 3, bob unaffected ✔

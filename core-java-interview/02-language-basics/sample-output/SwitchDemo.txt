@@ -1,0 +1,36 @@
+
+=== 1. Labels: break and continue on outer loops ===
+labelled loops trace                                       "00 10" ✔
+break out of a labelled block                              1 ✔
+
+=== 2. Enhanced for = iterator → fail-fast ===
+remove inside for-each                                     threw ConcurrentModificationException ✔
+iterator.remove() is safe                                  [1, 3] ✔
+removeIf                                                   [1, 3] ✔
+
+=== 3. Classic switch ===
+fall-through from case 2                                   "23d" ✔
+no match → default only                                    "d" ✔
+string switch with colliding hash codes                    "AaBB" ✔
+classic switch on null String                              threw NullPointerException ✔
+
+=== 4. Switch expressions (JDK 14) ===
+letters(MONDAY)                                            6 ✔
+letters(WEDNESDAY) via yield                               9 ✔
+colon-style yield                                          "two" ✔
+
+=== 5. Pattern matching switch (JDK 21) ===
+describe(null)                                             "null!" ✔
+describe(500)                                              "big int 500" ✔
+describe(5)                                                "int 5" ✔
+describe("hey")                                            "string of length 3" ✔
+describe(new int[4])                                       "int array of 4" ✔
+describe(Point(3,3))                                       "diagonal point 3" ✔
+describe(Point(1,2))                                       "point 1,2" ✔
+describe(2.5)                                              "other Double" ✔
+area(Square(3)) over a sealed interface                    9.0 ✔
+area(Rect(2,5)) with a record pattern                      10.0 ✔
+record pattern Point(5, var ignored)                       "positive x" ✔
+case Circle / case Square                                  "round or square" ✔
+
+checks passed: 24, failed: 0  ✔ ALL OK

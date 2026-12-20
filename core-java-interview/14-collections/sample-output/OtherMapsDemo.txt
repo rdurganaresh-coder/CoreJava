@@ -1,0 +1,55 @@
+===== HashMap vs LinkedHashMap vs TreeMap order =====
+HashMap (no order)                     {banana=0, date=3, apple=1, cherry=2}
+LinkedHashMap (insertion)              {banana=0, apple=1, cherry=2, date=3}
+TreeMap (sorted)                       {apple=1, banana=0, cherry=2, date=3}
+
+===== LinkedHashMap access order =====
+after get(A)                           {B=2, C=3, A=1}  (A moved to end)
+
+===== LRU cache via removeEldestEntry =====
+cap 3: put1,2,3 get1 put4              {3=three, 1=one, 4=four}  (2 evicted)
+
+===== SequencedMap (Java 21) on LinkedHashMap =====
+putFirst / putLast                     {f=1, m=2, l=3}
+firstEntry / lastEntry                 f=1 / l=3
+pollFirstEntry                         f=1 -> {m=2, l=3}
+reversed()                             {l=3, m=2}
+
+===== TreeMap NavigableMap API =====
+map                                    {0=F, 60=D, 70=C, 80=B, 90=A}
+firstKey / lastKey                     0 / 90
+floorEntry(85) -> grade                80=B
+floorKey(59)                           0
+ceilingKey(75)                         80
+lowerKey(80) / higherKey(80)           70 / 90
+headMap(70)                            {0=F, 60=D}
+headMap(70, true)                      {0=F, 60=D, 70=C}
+tailMap(80)                            {80=B, 90=A}
+subMap(60, 90)                         {60=D, 70=C, 80=B}
+descendingMap()                        {90=A, 80=B, 70=C, 60=D, 0=F}
+descendingKeySet()                     [90, 80, 70, 60, 0]
+navigableKeySet()                      [0, 60, 70, 80, 90]
+pollFirstEntry()                       0=F
+pollLastEntry()                        90=A -> {60=D, 70=C, 80=B}
+TreeMap(reverseOrder)                  {c=3, b=2, a=1}
+TreeMap put(null key)                  NullPointerException
+
+===== Hashtable (legacy, synchronized) =====
+contains(1) (value!)                   true
+keys() Enumeration                     x y 
+put(null, 1)                           NullPointerException
+put(z, null)                           NullPointerException
+
+===== Properties =====
+getProperty(db.user)                   root
+getProperty(db.pass, default)          <none>
+
+===== EnumMap =====
+enum declaration order                 {MON=Gym, WED=Swim, FRI=Movie}
+
+===== IdentityHashMap =====
+IdentityHashMap size (== keys)         2
+HashMap size (equals keys)             1
+
+===== WeakHashMap =====
+after GC (likely 1)                    1  [kept]

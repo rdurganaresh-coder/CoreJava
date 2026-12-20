@@ -1,0 +1,33 @@
+===== Iterator =====
+remove evens via iterator.remove()       [1, 3, 5]
+remove() before next()                   IllegalStateException
+forEachRemaining after 1 next()          35
+
+===== ListIterator =====
+[0]a [1]b [3]c 
+after set(B) & add(b2)                   [a, B, b2, c]
+backwards                                3:c 2:b2 1:B 0:a 
+
+===== Fail-fast =====
+ArrayList add during for-each            ConcurrentModificationException
+HashMap put during keySet loop           ConcurrentModificationException
+edge case remove 2nd-to-last             [1, 3]  (no CME, loop just ends)
+
+===== Fail-safe =====
+CopyOnWriteArrayList add in loop         [1, 2, 3, 99]
+ConcurrentHashMap put in loop            4 entries, no exception
+
+===== Safe removal options =====
+removeIf(n > 3)                          [1, 2, 3]
+backward index loop remove odds          [2, 4]
+
+===== Spliterator =====
+trySplit sizes                           s2=5 s1=5
+SIZED | ORDERED?                         true | true
+s2.tryAdvance -> first element           0
+
+===== Custom Iterable =====
+for (int i : new Range(1,6))             1 2 3 4 5 
+
+===== Enumeration (legacy) =====
+enumeration().asIterator()               xy

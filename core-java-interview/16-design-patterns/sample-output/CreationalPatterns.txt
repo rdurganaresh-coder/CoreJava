@@ -1,0 +1,34 @@
+
+=== 1. Singleton variants under a 64-thread race ===
+eager                                                      1 ✔
+lazy synchronized                                          1 ✔
+double-checked locking (volatile)                          1 ✔
+...constructed exactly once                                1 ✔
+holder class                                               1 ✔
+enum                                                       1 ✔
+
+=== 2. Attacks ===
+reflection creates a second Naive                          true ✔
+serialization creates a second Naive                       true ✔
+reflection blocked by the constructor guard                threw InvocationTargetException ✔
+readResolve keeps the instance through serialization       true ✔
+enum: serialization-safe by design                         true ✔
+
+=== 3. Builder ===
+built object                                               "POST https://api.example.com/orders headers={Accept=json} timeout=5 body={"id":1}" ✔
+build() validates invariants                               threw IllegalStateException ✔
+required parameter enforced                                threw NullPointerException ✔
+
+=== 4. Factory method with a registry ===
+create("sms")                                              "sms to +91-98: hi" ✔
+unknown channel                                            threw IllegalArgumentException ✔
+
+=== 5. Abstract factory ===
+light family                                               "[light button][light checkbox]" ✔
+dark family                                                "[dark button][dark checkbox]" ✔
+
+=== 6. Prototype via copy constructor ===
+copy is independent                                        "[p1] vs [p1, p2]" ✔
+JDK flyweight/static factory: List.of is shared when empty true ✔
+
+checks passed: 20, failed: 0  ✔ ALL OK

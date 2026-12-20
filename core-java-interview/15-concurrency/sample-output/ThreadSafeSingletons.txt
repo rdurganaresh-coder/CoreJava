@@ -1,0 +1,6 @@
+1. unsynchronized lazy         distinct instances seen by 64 racing threads: 64 ✘ BROKEN
+2. synchronized method         distinct instances seen by 64 racing threads: 1 ✔
+3. double-checked + volatile   distinct instances seen by 64 racing threads: 1 ✔
+4. holder idiom                distinct instances seen by 64 racing threads: 1 ✔
+5. enum                        distinct instances seen by 64 racing threads: 1 ✔
+6. eager static final          distinct instances seen by 64 racing threads: 1 ✔

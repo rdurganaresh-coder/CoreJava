@@ -1,0 +1,11 @@
+windowFixed(2)          [[1, 2], [3, 4], [5]]
+windowSliding(3)        [[1, 2, 3], [2, 3, 4], [3, 4, 5]]
+windowSliding(9) short  [[1, 2, 3, 4, 5]]
+fold("", acc+e)         [12345]
+scan(0, sum)            [1, 3, 6, 10, 15]
+distinctBy(city)        [Asha, Ravi, Meera]
+dedupeConsecutive       [1, 2, 1, 3]
+takeWhileInclusive(<4)  [1, 2, 3, 4]   on an INFINITE stream; upstream elements pulled = 4 (short-circuit ✔)
+infinite → windowFixed(3).limit(2) [[1, 2, 3], [4, 5, 6]]  pulled = 6 (lazy ✔)
+mapConcurrent(10) 20×100ms tasks → 215 ms (sequential would be ~2000 ms), order kept: true ✔
+2,000 random inputs: windowFixed / windowSliding / scan / distinctBy match reference implementations ✔

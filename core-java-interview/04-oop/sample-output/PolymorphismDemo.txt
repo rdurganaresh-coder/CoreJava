@@ -1,0 +1,35 @@
+
+=== 1. Overload resolution: widening > boxing > varargs ===
+m(5)  [long, Integer, int...]                              "long" ✔
+m(Integer.valueOf(5))                                      "Integer" ✔
+m(1, 2)                                                    "varargs" ✔
+n(null) picks the most specific                            "String" ✔
+p(5)  [Object, int...]: boxing beats varargs               "Object" ✔
+q(5)  [double, Object]: widening beats boxing              "double" ✔
+print(o) where Object o = "hello": static type decides     "object" ✔
+chars('a')                                                 "char" ✔
+chars('a' + 1) is int                                      "int" ✔
+list.remove(1) removes INDEX 1                             [10, 1] ✔
+list.remove(Integer.valueOf(1)) removes the value          [10] ✔
+
+=== 2. Overriding and dynamic dispatch ===
+a.speak()                                                  "woof" ✔
+a.name (fields use the static type)                        "animal" ✔
+((Dog) a).name                                             "dog" ✔
+a.create() returns a Dog (covariant)                       "Dog" ✔
+a.overloadedHere("hi"): Dog's method is an overload        "Animal.obj" ✔
+((Dog) a).overloadedHere("hi")                             "Dog.str" ✔
+
+=== 3. The bridge method javac generated for the covariant return ===
+Dog.create methods in the class file                       [Animal (bridge, synthetic), Dog] ✔
+
+=== 4. Casting and instanceof patterns ===
+instanceof pattern binds d                                 ✔
+(Dog) new Animal()                                         threw ClassCastException ✔
+
+=== 5. Inheritance breaks encapsulation (self-use) ===
+CountingSet.added after addAll(3) — HashSet.addAll calls add() 6
+inheritance double-counts (AbstractCollection.addAll calls add) ✔
+composition counts correctly                               3 ✔
+
+checks passed: 22, failed: 0  ✔ ALL OK

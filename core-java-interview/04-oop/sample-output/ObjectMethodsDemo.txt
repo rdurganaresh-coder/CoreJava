@@ -1,0 +1,40 @@
+
+=== 1. equals without hashCode breaks hash collections ===
+new BadPoint(1,2).equals(new BadPoint(1,2))                true ✔
+set.contains(new BadPoint(1,2)) (different identity hashes) false ✔
+with hashCode: contains → true                             true ✔
+
+=== 2. Overloading equals instead of overriding ===
+direct call p.equals(q) uses the overload                  true ✔
+list.contains uses equals(Object) → false                  false ✔
+
+=== 3. The contract: reflexive, symmetric, transitive, non-null ===
+reflexive                                                  true ✔
+symmetric                                                  true ✔
+x.equals(null) is false                                    false ✔
+plain.equals(red)                                          true ✔
+red.equals(plain)  ← SYMMETRY BROKEN by subclass state     false ✔
+
+=== 4. Mutable keys get lost ===
+map.get(mutatedKey)                                        null ✔
+map.size() (entry still there, unreachable)                1 ✔
+
+=== 5. toString and identity hash ===
+default toString = class@hexHash                           "java.lang.Object@776ec8df" ✔
+custom toString                                            "Point[x=1, y=2]" ✔
+identityHashCode ignores overridden hashCode               ✔
+
+=== 6. clone: shallow by default ===
+shallow clone shares the list                              [famous, shared!] ✔
+deep clone has its own list                                "2 vs 3" ✔
+clone() is a different object of the same class            true ✔
+super.clone() without Cloneable                            threw CloneNotSupportedException ✔
+array clone is independent for primitives                  1 ✔
+
+=== 7. getClass names ===
+new int[0].getClass().getName()                            "[I" ✔
+String[].class.getName()                                   "[Ljava.lang.String;" ✔
+anonymous class name ends with $1 style index              ✔
+getClass() of a subclass ≠ parent class literal            ✔
+
+checks passed: 24, failed: 0  ✔ ALL OK

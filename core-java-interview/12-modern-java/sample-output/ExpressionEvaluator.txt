@@ -1,0 +1,14 @@
+
+=== Sealed records + pattern matching: an expression language ===
+parsed structure (left-associative, minus becomes + Neg)   "((2*x^2 + 3*x) + -5)" ✔
+eval at x=2                                                9.0 ✔
+eval (1+2)*(3+4)                                           21.0 ✔
+simplify 0*y + 1*(x+0)                                     "x" ✔
+simplify --x                                               "x" ✔
+d/dx (2x² + 3x − 5) evaluated at x=2 → 4x+3 = 11           11.0 ✔
+derivative of a constant simplifies to 0                   "0" ✔
+unbound variable                                           threw IllegalArgumentException ✔
+syntax error                                               threw IllegalArgumentException ✔
+records give structural equality for free                  true ✔
+
+checks passed: 10, failed: 0  ✔ ALL OK

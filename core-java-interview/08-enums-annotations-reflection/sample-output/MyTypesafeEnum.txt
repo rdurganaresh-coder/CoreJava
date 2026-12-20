@@ -1,0 +1,12 @@
+
+=== Typesafe enum pattern (pre-Java 5) ===
+values()                                                   "[RED, GREEN, BLUE]" ✔
+GREEN.ordinal()                                            1 ✔
+valueOf("BLUE") == BLUE                                    true ✔
+compareTo by ordinal                                       true ✔
+valueOf("PINK")                                            threw IllegalArgumentException ✔
+with readResolve: deserialized RED == RED                  true ✔
+without readResolve: deserialized RED == RED               false ✔
+    → the enum keyword gives all of this (and reflection protection) automatically.
+
+checks passed: 7, failed: 0  ✔ ALL OK

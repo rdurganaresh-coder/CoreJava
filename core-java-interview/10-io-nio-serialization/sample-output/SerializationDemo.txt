@@ -1,0 +1,36 @@
+
+=== 1. transient, static, and which constructor runs ===
+name restored                                              "ravi" ✔
+transient String → null (not "init")                       null ✔
+transient int → 0 (not 5)                                  0 ✔
+constructors run on read                                   [Base() no-arg constructor ran] ✔
+non-serializable superclass field re-initialised by its constructor "set-by-base-ctor" ✔
+static field untouched by serialization                    1 ✔
+
+=== 2. Shared references and cycles ===
+cycle restored: a2.next.next == a2                         true ✔
+shared reference stays shared                              true ✔
+
+=== 3. Custom writeObject/readObject ===
+transient pin restored by custom hooks                     "1234" ✔
+readObject re-validates invariants                         threw InvalidObjectException ✔
+
+=== 4. Singletons ===
+with readResolve: same instance                            true ✔
+without readResolve: a SECOND instance                     false ✔
+
+=== 5. Externalizable and records ===
+Externalizable fields                                      "1,2,3" ✔
+its public no-arg constructor IS called                    [Point3D public no-arg constructor ran] ✔
+record deserialized through the canonical constructor      [Range canonical constructor ran] ✔
+record value                                               Range[lo=1, hi=5] ✔
+
+=== 6. Failures ===
+field of a non-serializable type                           threw NotSerializableException ✔
+computed serialVersionUID exists even when not declared    true ✔
+
+=== 7. Deserialization filters (JEP 290) ===
+filter rejects HashSet                                     threw InvalidClassException ✔
+maxdepth=3 rejects a 10-deep chain                         threw InvalidClassException ✔
+
+checks passed: 20, failed: 0  ✔ ALL OK

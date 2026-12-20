@@ -1,0 +1,12 @@
+
+=== Mini DI container ===
+constructor + field injection                              "email:welcome user7" ✔
+@Init callback ran                                         true ✔
+singleton scope: same instance                             true ✔
+interface resolves to its single implementation            true ✔
+prototype scope: new instance each time                    true ✔
+circular constructor dependency detected                   "circular dependency: A -> B -> C -> A" ✔
+two implementations of Notifier → ambiguous                threw IllegalStateException ✔
+registering a non-@Component                               threw IllegalArgumentException ✔
+
+checks passed: 8, failed: 0  ✔ ALL OK

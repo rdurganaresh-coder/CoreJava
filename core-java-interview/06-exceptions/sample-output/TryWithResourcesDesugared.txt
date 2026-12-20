@@ -1,0 +1,20 @@
+
+=== 1. Close order: reverse of opening ===
+log                                                        [open A, open B, use A, use B, close B, close A] ✔
+
+=== 2. Body fails AND close fails ===
+primary exception kept                                     "body failed using B" ✔
+both close failures attached as suppressed                 [close failed for B, close failed for A] ✔
+hand-desugared: same primary                               "body failed using R" ✔
+hand-desugared: same suppressed                            "close failed for R" ✔
+naive finally: the REAL error is lost                      "close failed for N" ✔
+naive finally: nothing suppressed                          0 ✔
+
+=== 3. Only close fails ===
+close exception becomes primary                            "close failed for B" ✔
+...and A's close failure is suppressed into it             "close failed for A" ✔
+
+=== 4. Java 9: effectively final resource variables; null resources skipped ===
+log                                                        [open P, use P, close P] ✔
+
+checks passed: 10, failed: 0  ✔ ALL OK

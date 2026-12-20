@@ -1,0 +1,20 @@
+── MyFutureTask ──
+  5 threads blocked in get() all received 42: ✔
+  failing task → ExecutionException(boom) ✔
+  get(50ms) on a running task → TimeoutException ✔
+  cancel(true) = true, isCancelled=true, cancel again = false ✔
+  running thread was interrupted and finished: ✔
+  get() after cancel → CancellationException ✔
+── MyCompletableFuture basics ──
+  supplyAsync → thenApply → thenCompose → thenCombine: 121 ✔
+  exceptionally → -1, dependent sees CompletionException(bad)
+  get() → ExecutionException(IllegalArgumentException) ✔
+  join() → CompletionException ✔
+  orTimeout(100ms) → TimeoutException ✔
+  completeOnTimeout → default ✔
+  allOf then values → 1,2  anyOf → fast
+  complete twice → true, false, value=first ✔
+── 10,000 dependents registered concurrently with completion (push/postComplete race) ──
+  rounds where a dependent never fired: 0 ✔
+── Differential test: 3,000 random pipelines vs java.util.concurrent.CompletableFuture ──
+  mismatches: 0 ✔

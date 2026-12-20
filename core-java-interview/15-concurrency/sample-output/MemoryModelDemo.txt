@@ -1,0 +1,25 @@
+===== 1. Visibility: spinning on a plain vs volatile flag =====
+plain boolean flag                                       spinner NEVER saw the write (hung) ✘  ← visibility bug
+volatile boolean flag                                    spinner stopped ✔
+
+===== 2. Reordering: can both threads read 0? =====
+plain fields, 300k trials: (x==0 && y==0) seen           0 times
+(allowed by the JMM; often 0 in a loose test like this:  the race window is tiny. OpenJDK jcstress reproduces it reliably;
+ volatile on a and b forbids it)                         
+
+===== 3. volatile is NOT atomic =====
+volatile int count++ (expected 800000)                   798943 ✘ lost updates
+AtomicInteger.incrementAndGet()                          800000 ✔
+
+===== 4. Safe publication by piggybacking on a volatile write =====
+reader saw ready=true → also saw data=42                 20000/20000 ✔ (happens-before)
+
+===== 5. Double-checked locking (correct, volatile) =====
+distinct instances created by 8 racing threads           1 ✔
+holder-idiom singleton same instance                     true ✔
+
+===== 6. VarHandle release/acquire hand-off =====
+consumer got (via getAcquire)                            hello via setRelease
+
+===== 7. final fields are safely visible after construction =====
+immutable Point(3,4) shared without locks                Point[x=3, y=4] ✔ (final-field semantics)

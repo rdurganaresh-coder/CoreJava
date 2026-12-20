@@ -1,0 +1,13 @@
+
+=== MyStringBuilder: growth policy identical to StringBuilder ===
+capacity growth trace (16 → 34 → 70 → 142 → 286)           [34, 70, 142, 286] ✔
+append/insert/delete match StringBuilder                   "Hello 42null" ✔
+reverse with an emoji keeps the surrogate pair             "b😀a" ✔
+setLength(5)                                               "Hello" ✔
+
+=== Why += in a loop is slow: characters copied ===
+chars copied with += (≈ n²/2)                              "2,001,000"
+chars copied with a builder (≈ 2n)                         "4,272"
+builder copies far fewer characters                        ✔
+
+checks passed: 5, failed: 0  ✔ ALL OK

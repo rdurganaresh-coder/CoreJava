@@ -1,0 +1,5 @@
+parallel sum 1..5M = 12500002500000 ✔ (33 ms, parallelism 2)
+fib(32) = 2178309 ✔ (31 ms)  — tens of thousands of forked tasks
+steals = 12, joins that HELPED by running other tasks = 10
+── Same recursion on a FIXED pool with blocking Future.get() ──
+still waiting after 2 s → thread-starvation DEADLOCK: every worker blocks in get() on queued subtasks ✔ (fork/join's helping avoids this)

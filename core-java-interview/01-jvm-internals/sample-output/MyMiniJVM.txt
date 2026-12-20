@@ -1,0 +1,11 @@
+
+=== Mini JVM: stack frames, operand stack, bytecode ===
+factorial(5) via loop bytecode                             120 ✔
+factorial(10)                                              3628800 ✔
+fib(20) via recursive INVOKE/IRETURN                       6765 ✔
+instructions executed for fib(20)                          "197,015"
+max frame depth for fib(20) = n frames                     20 ✔
+PRINT output (shows ISUB pops right operand first)         "5 3" ✔
+unbounded recursion overflows the frame stack              threw StackOverflowError ✔
+
+checks passed: 6, failed: 0  ✔ ALL OK

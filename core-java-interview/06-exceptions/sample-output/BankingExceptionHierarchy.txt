@@ -1,0 +1,12 @@
+
+=== Domain exceptions mapped to HTTP responses ===
+happy path                                                 Response[status=200, body=OK] ✔
+invalid amount                                             Response[status=400, body=INVALID_AMOUNT: amount must be positive, was -5] ✔
+unknown account                                            Response[status=404, body=ACCOUNT_NOT_FOUND: account ZZ not found] ✔
+insufficient funds                                         Response[status=409, body=INSUFFICIENT_FUNDS: account A2 short by 850] ✔
+storage down                                               Response[status=503, body=STORAGE_ERROR: could not read account A1] ✔
+translated exception keeps the root cause                  "connection refused" ✔
+unexpected bug → generic 500                               Response[status=500, body=INTERNAL_ERROR] ✔
+exception carries data for the handler                     9850 ✔
+
+checks passed: 8, failed: 0  ✔ ALL OK

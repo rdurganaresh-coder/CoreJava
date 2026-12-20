@@ -1,0 +1,38 @@
+
+=== Employee questions ===
+Q1  count by gender                                        {F=5, M=5} ✔
+Q2  all department names (distinct, sorted)                [Finance, HR, IT, Sales] ✔
+Q3  average age by gender                                  "{F=30.2, M=40.0}" ✔
+Q4  highest paid employee                                  "Vikram" ✔
+Q5  names of those who joined after 2015                   [Meera, Divya, Sneha, Anjali] ✔
+Q6  count per department                                   "{Finance=2, HR=2, IT=4, Sales=2}" ✔
+Q7  average salary per department                          "{Finance=107500.0, HR=58500.0, IT=101250.0, Sales=59000.0}" ✔
+Q8  youngest male in IT                                    "Arjun" ✔
+Q9  most experienced (earliest join)                       "Vikram" ✔
+Q10 males and females in Sales                             "{F=1, M=1}" ✔
+Q11 average and total salary                               "85500.0 / 855000.0" ✔
+Q12 partition by age <= 30                                 [Meera, Divya, Sneha, Anjali] ✔
+Q13 oldest employee: name, age, dept                       "Vikram,50,IT" ✔
+Q14 second highest salary                                  120000.0 ✔
+Q15 top 3 earners                                          [Vikram, Kiran, Pooja] ✔
+Q16 highest paid per department                            "{Finance=Kiran, HR=Rohit, IT=Vikram, Sales=Rahul}" ✔
+Q17 names joined with comma, sorted                        "Anjali, Arjun, Divya, Kiran" ✔
+Q18 salary raise 10% for IT (new list)                     445500.0 ✔
+Q19 id → name map                                          {1=Arjun, 2=Meera, 3=Kiran} ✔
+Q20 any employee earning > 140k?                           true ✔
+
+=== Numbers and strings ===
+Q21 even numbers                                           [10, 8, 98, 32, 8] ✔
+Q22 numbers starting with 1                                [10, 15, 15] ✔
+Q23 duplicates                                             [8, 15] ✔
+Q24 first element / max / count                            "10/98/9" ✔
+Q25 sort descending                                        [98, 49, 32] ✔
+Q26 first non-repeated character                           j ✔
+Q27 first repeated character                               a ✔
+Q28 reverse each word                                      "olleh maerts dlrow" ✔
+Q29 sum of squares of odd numbers 1..10                    165 ✔
+Q30 merge two lists, distinct, sorted                      [1, 2, 3, 5] ✔
+Bonus: longest string                                      Optional[abcd] ✔
+Bonus: group anagrams                                      "{aet=[eat, tea, ate], ant=[tan, nat]}" ✔
+
+checks passed: 32, failed: 0  ✔ ALL OK

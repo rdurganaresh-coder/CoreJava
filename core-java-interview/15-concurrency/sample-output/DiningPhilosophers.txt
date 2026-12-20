@@ -1,0 +1,4 @@
+naive (left then right):   DEADLOCK (no progress in 5 s) ✘  ← circular wait
+global fork ordering:      1000 meals ✔
+butler Semaphore(4):       1000 meals ✔
+tryLock + back-off:        1000 meals ✔

@@ -1,0 +1,4 @@
+add during iteration (snapshot, no CME): [L1, L2, L1-new, L2-new]
+addIfAbsent(L1) false, addIfAbsent(L9) true
+iterator.remove() → UnsupportedOperationException ✔
+2 writers x 2000 adds with 4 concurrent readers → size 4000 ✔

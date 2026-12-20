@@ -1,0 +1,22 @@
+
+=== MyOptional vs java.util.Optional ===
+map/filter/orElse                                          "JAVA" ✔
+map returning null becomes empty                           true ✔
+empty() is a singleton                                     true ✔
+of(null)                                                   threw NullPointerException ✔
+empty().get()                                              threw NoSuchElementException ✔
+orElseThrow(supplier)                                      threw IllegalArgumentException ✔
+or() supplies an alternative Optional                      "alt" ✔
+stream() of present / empty                                1 ✔
+ifPresentOrElse                                            "absent" ✔
+
+=== Replacing nested null checks ===
+user with a city                                           "Pune" ✔
+user without an address                                    "unknown" ✔
+null user                                                  "unknown" ✔
+
+=== orElse is eager, orElseGet is lazy ===
+orElse(expensive()) on a PRESENT value still calls it      1 ✔
+orElseGet(supplier) on a present value doesn't             0 ✔
+
+checks passed: 14, failed: 0  ✔ ALL OK

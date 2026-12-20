@@ -1,0 +1,50 @@
+
+=== Java 9 ===
+List.of is immutable                                       threw UnsupportedOperationException ✔
+List.of rejects null                                       threw NullPointerException ✔
+Set.of rejects duplicates                                  threw IllegalArgumentException ✔
+Map.ofEntries                                              1 ✔
+Stream.ofNullable(null).count()                            0 ✔
+Optional.stream + flatMap drops empties                    [1, 3] ✔
+ProcessHandle.current().pid() > 0                          true ✔
+StackWalker: caller frames                                 "main" ✔
+
+=== Java 10–11 ===
+List.copyOf is immutable                                   threw UnsupportedOperationException ✔
+Collectors.toUnmodifiableList                              true ✔
+" ".isBlank()                                              true ✔
+"ab".repeat(2)                                             "abab" ✔
+Predicate.not                                              1 ✔
+toArray(String[]::new) on a collection                     1 ✔
+
+=== Java 12–16 ===
+Collectors.teeing (12)                                     2 ✔
+String.indent / transform (12)                             "x" ✔
+switch expression (14)                                     "high" ✔
+text block (15)                                            "a
+  b" ✔
+Stream.toList (16)                                         [1, 2] ✔
+local record (16)                                          "Pair[k=a, v=1]" ✔
+instanceof pattern (16)                                    43 ✔
+
+=== Java 17 ===
+RandomGenerator.of("L64X128MixRandom")                     true ✔
+HexFormat                                                  "cafe" ✔
+HexFormat parse                                            255 ✔
+
+=== Java 21: sequenced collections ===
+getFirst / getLast                                         "1/3" ✔
+addFirst                                                   [0, 1, 2, 3] ✔
+reversed() is a view                                       [3, 2, 1, 0] ✔
+LinkedHashSet.reversed()                                   [c, b, a] ✔
+SequencedMap.putFirst / firstEntry / lastEntry             "wy" ✔
+TreeMap is a SequencedMap: pollLastEntry                   2 ✔
+Math.clamp (21)                                            10 ✔
+StringBuilder.repeat (21)                                  "---" ✔
+String.indexOf(ch, from, to) (21)                          3 ✔
+Character.isEmoji (21)                                     true ✔
+splitWithDelimiters (21)                                   "[a, 1, b, 2, c]" ✔
+    JDK 22+ features (_ patterns, gatherers, instance main, module imports, flexible constructors)
+    are shown in the notes; this project compiles with --release 21.
+
+checks passed: 35, failed: 0  ✔ ALL OK

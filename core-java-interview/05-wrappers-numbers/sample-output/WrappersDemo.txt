@@ -1,0 +1,71 @@
+
+=== 1. Caches ===
+Integer 127 == 127                                         true ✔
+Integer 128 == 128                                         false ✔
+128 equals 128                                             true ✔
+Long 127 == 127 / 128 == 128                               "true / false" ✔
+Character 'a' == 'a' (cached 0..127)                       true ✔
+Double 1.0 == 1.0 (no cache)                               false ✔
+Boolean.valueOf(true) == Boolean.TRUE                      true ✔
+
+=== 2. NPE on unboxing ===
+int c = map.get("missing")                                 threw NullPointerException ✔
+nothing == 0                                               threw NullPointerException ✔
+Integer r = true ? nothing : 0 (ternary unboxes)           threw NullPointerException ✔
+Integer r = true ? nothing : Integer.valueOf(0)            null ✔
+map.getOrDefault avoids it                                 0 ✔
+
+=== 3. == and equals across types ===
+Integer 1000 == int 1000 (unboxed)                         true ✔
+Long.equals(1000) — 1000 boxes to Integer                  false ✔
+Long.equals(1000L)                                         true ✔
+Set<Long>.contains(1)                                      false ✔
+bigL == 1000 (unboxed + widened)                           true ✔
+
+=== 4. Overloading and boxing: List.remove ===
+remove(1) → index                                          [5, 7] ✔
+remove((Integer) 7) → value                                [5] ✔
+
+=== 5. Comparator overflow ===
+(x, y) -> x - y on MIN_VALUE vs 1 says MIN > 1             true ✔
+Integer.compare(MIN_VALUE, 1)                              -1 ✔
+
+=== 6. Boxing cost ===
+same result                                                1999999000000 ✔
+Long sum vs long sum (µs)                                  "36424 vs 4603"
+
+=== 7. Parsing and utility methods ===
+Integer.parseInt("ff", 16)                                 255 ✔
+Integer.decode("0x1F")                                     31 ✔
+Integer.parseInt("12a")                                    threw NumberFormatException ✔
+Integer.toBinaryString(10)                                 "1010" ✔
+Integer.toHexString(-1)                                    "ffffffff" ✔
+Integer.toUnsignedLong(-1)                                 4294967295 ✔
+Integer.reverse(1) == MIN_VALUE                            -2147483648 ✔
+Long.hashCode(1L << 32)                                    1 ✔
+Boolean.hashCode(true) / (false)                           "1231/1237" ✔
+Character.getNumericValue('7')                             7 ✔
+Character.isLetterOrDigit('_')                             false ✔
+Double.compare(0.0, -0.0)                                  1 ✔
+
+=== 8. BigDecimal ===
+new BigDecimal("0.1").add("0.2")                           "0.3" ✔
+BigDecimal.valueOf(0.1)                                    "0.1" ✔
+new BigDecimal(0.1) (exact binary value)                   true ✔
+2.0 equals 2.00 (scale differs)                            false ✔
+2.0 compareTo 2.00                                         0 ✔
+TreeSet treats them as one                                 1 ✔
+1 / 3 without a scale                                      threw ArithmeticException ✔
+1 / 3 with scale 4, HALF_EVEN                              "0.3333" ✔
+HALF_EVEN 2.5 → 2, 3.5 → 4                                 "2,4" ✔
+HALF_UP 2.5 → 3                                            "3" ✔
+MathContext(3) on 1234.5                                   "1230" ✔
+stripTrailingZeros                                         "1.5" ✔
+
+=== 9. BigInteger ===
+30!                                                        "265252859812191058636308480000000" ✔
+2^100 bit length                                           101 ✔
+modPow(3, 200, 1000)                                       1 ✔
+isProbablePrime(97)                                        true ✔
+
+checks passed: 50, failed: 0  ✔ ALL OK

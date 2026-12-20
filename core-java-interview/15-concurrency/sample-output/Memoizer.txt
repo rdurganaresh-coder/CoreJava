@@ -1,0 +1,4 @@
+50 threads ask for key 7 at once: computations=1 ✔, results=[49], 105 ms (one 100 ms computation shared)
+naive get-then-put: computations=50  ← duplicated work ✘
+first call failed: transient (failure NOT cached)
+second call: X ✔

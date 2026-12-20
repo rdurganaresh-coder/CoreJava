@@ -1,0 +1,26 @@
+
+=== Leak 1: obsolete reference in pop() ===
+leaky pop(): popped object still reachable                 false ✔
+fixed pop() nulls the slot → collectable                   true ✔
+
+=== Leak 2: listener not unregistered ===
+screen closed but still registered                         false ✔
+unregister on close → collectable                          true ✔
+
+=== Leak 3: ThreadLocal in a thread pool ===
+value set and never removed survives in the pooled thread  false ✔
+try/finally remove() → collectable                         true ✔
+
+=== Leak 4: unbounded static cache ===
+unbounded cache size after 1000 puts                       1000 ✔
+LRU (removeEldestEntry) stays bounded                      100 ✔
+LRU kept the most recent keys                              900 ✔
+
+=== Leak 5: inner class instance pins its outer object ===
+keeping an Inner keeps the 500 KB Outer                    false ✔
+a static Nested doesn't                                    true ✔
+an inner class that never uses Outer.this doesn't either (javac 18+ omits this$0) true ✔
+retained objects (kept on purpose)                         3
+sanity: arrays of the leaky stack still hold the reference true ✔
+
+checks passed: 13, failed: 0  ✔ ALL OK

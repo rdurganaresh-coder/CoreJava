@@ -1,0 +1,3 @@
+Top 5: [collections=3, java=3, and=1, are=1, clean=1]
+By count: {3=[collections, java], 1=[and, are, clean, code, heart, learn, like, list, make, map, of, set, the, well]}
+Alphabetical: {and=1, are=1, clean=1, code=1, collections=3, heart=1, java=3, learn=1, like=1, list=1, make=1, map=1, of=1, set=1, the=1, well=1}

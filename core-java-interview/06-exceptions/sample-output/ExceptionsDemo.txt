@@ -1,0 +1,37 @@
+
+=== 1. finally semantics ===
+try { return x; } finally { x = 2; }                       1 ✔
+try { return 1; } finally { return 2; }                    2 ✔
+exception swallowed by return in finally                   3 ✔
+mutating a returned object in finally IS visible           [9] ✔
+flow without exception                                     "ABDE" ✔
+flow with exception                                        "ACDE" ✔
+an exception in finally replaces the original              "from finally" ✔
+
+=== 2. Multi-catch and catch order ===
+most specific catch wins                                   "FileNotFound" ✔
+multi-catch                                                "IOException" ✔
+precise rethrow keeps the real type                        threw IOException ✔
+
+=== 3. Chaining ===
+wrapper message                                            "loading profile 42 failed" ✔
+root cause preserved                                       "disk error" ✔
+
+=== 4. Stack traces cost time ===
+50k throws with vs without stack trace (µs)                "32808 vs 7413"
+FastException has an empty stack trace                     0 ✔
+
+=== 5. Helpful NullPointerException messages (JDK 14+) ===
+message names the null expression: Cannot invoke "String.length()" because "<local8>.address.city" is null ✔
+
+=== 6. Errors vs exceptions ===
+StackOverflowError is an Error                             true ✔
+InterruptedException is checked                            true ✔
+NumberFormatException extends IllegalArgumentException     true ✔
+UncheckedIOException extends RuntimeException              true ✔
+
+=== 7. Checked exceptions in lambdas ===
+wrapped function, happy path                               "OK" ✔
+wrapped function rethrows as UncheckedIOException          threw UncheckedIOException ✔
+
+checks passed: 20, failed: 0  ✔ ALL OK

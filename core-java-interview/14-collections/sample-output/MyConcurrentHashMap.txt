@@ -1,0 +1,14 @@
+── A. Contended merge(k, 1, sum): 8 threads × 50,000 over 1,000 keys ──
+  StripedMap (16 locks)       total=400000 ✔ 63 ms
+  Java8Map (CAS + bin locks)  total=400000 ✔ 169 ms  (started at capacity 2 → 2048; resizes=10; bins copied by helper threads=48)
+  java.util.ConcurrentHashMap total=400000 ✔ 51 ms
+  plain HashMap (UNSAFE)      total=303988 ✘ lost updates
+
+── B. Concurrent treeify + resize + lock-free readers (colliding keys) ──
+  6 writers × 40,000 merges: every per-key count exact ✔  (size=5120, capacity 4 → 8192)
+  treeifications=1 (resize-instead-of-treeify=0), tree bins now=1, resizes=11, helper-copied bins=3072
+  374,072 concurrent lock-free reads (9,679 followed a ForwardingNode), value went backwards/vanished: 0 ✔
+
+── C. Concurrent removes → untreeify ──
+  Colliding keys left=4 (expected 4) ✔, untreeifications=3, tree bins now=0
+  put(k, null) → NullPointerException ✔

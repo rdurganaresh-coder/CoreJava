@@ -1,0 +1,56 @@
+===== Creating =====
+supplyAsync(() -> 21).join()                             21
+runAsync(..) result                                      null
+completedFuture("ok").getNow("-")                        ok
+failedFuture(..).isCompletedExceptionally()              true
+manual complete() from callback-style code               completed by another thread
+complete() a second time returns                         false  (first completion wins)
+
+===== Transforming one stage =====
+thenApply(x -> x * 2)                                    20
+thenAccept                                               accepted 10
+thenRun (ignores the value)                              accepted 10 + ran
+thenCompose(x -> asyncCall(x))  (flatMap)                user#10
+thenApply with an async fn gives CF<CF<..>>              CompletableFuture  ← use thenCompose
+
+===== Combining two stages =====
+thenCombine(price, rate) → INR                           8300.0
+thenAcceptBoth                                           both:183.0
+applyToEither(first of two)                              FAST MIRROR
+runAfterBoth / runAfterEither complete                   both done
+
+===== allOf / anyOf =====
+allOf(...) then join each                                [1, 4, 9, 16, 25]
+anyOf(...) (type Object): first to complete wins         fast
+anyOf with already-completed args                        slow mirror  ← both done: the first COMPLETED argument in order
+
+===== Error handling =====
+exceptionally(ex -> -1)                                  -1
+exception type seen in a dependent stage                 CompletionException wrapping IllegalArgumentException
+handle((v, ex) -> ..) always runs                        recovered from bad input
+whenComplete observes but rethrows → join()              CompletionException(bad input) [whenComplete saw true]
+get() throws checked                                     ExecutionException(IllegalArgumentException)
+exceptionallyCompose(ex -> fallbackAsync) (Java 12)      99
+
+===== Timeouts (Java 9) =====
+orTimeout(200ms)                                         TimeoutException
+completeOnTimeout("default", 200ms)                      default
+the original task keeps running (not cancelled)          isDone=false
+
+===== Which thread runs the callback? =====
+thenApply on an ALREADY completed future                 main  (the caller)
+thenApply registered BEFORE completion                   completer-thread  (the completing thread)
+thenApplyAsync(fn) (no executor)                         Thread-5  (commonPool, or a new thread if parallelism is 1)
+thenApplyAsync(fn, io)                                   io-pool
+
+===== Inspection (Java 19) =====
+state() / resultNow()                                    SUCCESS / [1, 4, 9, 16, 25]
+boom.state() / exceptionNow()                            FAILED / bad input
+cancel(true): isCancelled / state                        true / CANCELLED
+getNumberOfDependents()                                  2
+
+===== Pattern: fan-out with per-call fallback =====
+4 vendors, C hangs, 300ms per-call timeout               [A:<n>, B:<n>, C:unavailable, D:<n>] in 301 ms
+
+===== Pattern: retry with backoff =====
+retry(op, 5)                                             succeeded on attempt 3

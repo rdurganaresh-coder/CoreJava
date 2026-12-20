@@ -1,0 +1,33 @@
+===== Flag semantics =====
+isInterrupted() (does not clear)                     true
+isInterrupted() again                                true
+Thread.interrupted() (reads AND clears)              true
+Thread.interrupted() again                           false
+
+===== Interrupting a sleeping thread =====
+sleep threw InterruptedException; flag now           false  (cleared!)
+after restoring                                      true
+
+===== Interrupt before sleep: sleep throws immediately =====
+sleep(5000) with flag already set threw after        0 ms
+
+===== Cooperative cancellation of a CPU loop =====
+loop saw the flag and stopped after                  180665527 iterations
+
+===== Which waits are interruptible? =====
+BlockingQueue.take()                                 InterruptedException ✔
+Object.wait()                                        InterruptedException ✔
+ReentrantLock.lockInterruptibly() (lock held by main) InterruptedException ✔
+ReentrantLock.lock() (NOT interruptible)             still blocked after interrupt (not interruptible)
+entering synchronized (NOT interruptible)            still blocked after interrupt (not interruptible)
+LockSupport.park() (returns, no exception)           returned, flag=true
+
+===== Future.cancel(true) and shutdownNow() interrupt tasks =====
+task interrupted by cancel(true)                     ✔
+cancel(true) returned                                true, isCancelled=true
+get() on cancelled future                            CancellationException
+shutdownNow() returned queued tasks                  0
+task interrupted by shutdownNow()                    ✔
+
+===== Anti-pattern: swallowing the interrupt =====
+(demo breaks out; without 'break' it would loop forever) always restore or propagate

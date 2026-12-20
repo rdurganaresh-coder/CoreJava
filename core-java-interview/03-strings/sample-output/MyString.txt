@@ -1,0 +1,20 @@
+
+=== MyString: immutable, compact, cached hash, interned ===
+defensive copy IN: mutating the source array has no effect "java" ✔
+defensive copy OUT                                         "java" ✔
+Latin-1 string uses 1 byte per char                        "4 bytes, latin1=true" ✔
+non-Latin-1 string uses 2 bytes per char                   "12 bytes, latin1=false" ✔
+round trip of UTF16 content                                "नमस्ते" ✔
+hashCode identical to String.hashCode                      3254818 ✔
+hashCode for "Aa" vs "BB" (collision)                      true ✔
+compareTo like String                                      -1 ✔
+substring(1,3)                                             "av" ✔
+substring(0, length) returns the same object               true ✔
+concat returns a new object                                "java! / original java" ✔
+two separate MyString objects are never ==                 false ✔
+...same instance when nothing changes                      true ✔
+two instances are not ==                                   false ✔
+a.intern() == b.intern()                                   true ✔
+charAt out of range                                        threw StringIndexOutOfBoundsException ✔
+
+checks passed: 16, failed: 0  ✔ ALL OK

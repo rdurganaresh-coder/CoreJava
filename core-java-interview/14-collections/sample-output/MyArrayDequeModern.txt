@@ -1,0 +1,4 @@
+capacity 5 (NOT a power of two)  raw: C D _(T) A(H) B 
+after grow capacity 12            raw: C D E _(T) _ _ _ _ _ _ A(H) B 
+capacity growth from default (17): 17 36 74 111 166 249 373 559 838 1257 1885 2827  ← +2/double below 64, then +50%
+200,000 random ops (incl. addAll across the wrap point) match java.util.ArrayDeque ✔ (size=1991, capacity=2398)

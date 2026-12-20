@@ -1,0 +1,24 @@
+
+=== 1. Interface members ===
+default method                                             "Square area 4.00" ✔
+static factory Shape.unit().area()                         1.0 ✔
+constant is public static final                            3.14 ✔
+default compareTo sorts by area                            [1.0, 2.0, 3.0] ✔
+
+=== 2. Default-method conflict resolution ===
+BC overrides and calls B.super + C.super                   "BC" ✔
+BD: more specific interface (B) wins over A                "B" ✔
+Sub: class method wins over interface default              "class" ✔
+
+=== 3. Abstract class: constructor + template method ===
+render()                                                   "[Sales] revenue up 10% (end)" ✔
+anonymous subclass of an abstract class                    "[Ad hoc] inline (end)" ✔
+
+=== 4. Sealed hierarchies ===
+Vehicle.isSealed()                                         true ✔
+permitted subclasses                                       [Car, Truck, Bike] ✔
+toll(new Car(7))                                           "car 10" ✔
+toll(new Truck(2.5))                                       "truck 50" ✔
+toll(new EBike()) — subclass of non-sealed Bike            "bike 0" ✔
+
+checks passed: 14, failed: 0  ✔ ALL OK

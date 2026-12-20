@@ -1,0 +1,28 @@
+
+=== 1. Class identity = name + defining loader ===
+same name                                                  true ✔
+but different Class objects                                false ✔
+casting a loader-1 instance to the loader-2 class          threw ClassCastException ✔
+shared interface from the parent works across loaders      "plugin v1" ✔
+defining loader                                            true ✔
+loading again from the same loader returns the cached class true ✔
+
+=== 2. Delegation ===
+String comes from the bootstrap loader (null)              null ✔
+java.sql.Date comes from the platform loader               true ✔
+this class comes from the application loader               true ✔
+unknown class                                              threw ClassNotFoundException ✔
+
+=== 3. Hot reload: compile v2, load with a NEW loader ===
+new loader sees v2                                         "plugin v2" ✔
+old instance still runs v1 code                            "plugin v1" ✔
+
+=== 4. Unloading: a class goes when its loader is unreachable ===
+loader (and its Plugin class) collected                    null ✔
+
+=== 5. Class.forName initialises, loadClass doesn't ===
+    loadClass done (no <clinit> yet)
+    Noisy <clinit> ran
+initialised by Class.forName                               true ✔
+
+checks passed: 14, failed: 0  ✔ ALL OK

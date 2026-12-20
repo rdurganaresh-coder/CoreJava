@@ -1,0 +1,6 @@
+wait-for cycle: T2 (holds B, waits for C) → T3 (holds C, waits for A) → T1 (holds A, waits for B) → T2
+my detector found 3 threads ✔
+ThreadMXBean.findDeadlockedThreads() agrees: 3 threads ✔
+recovery: interrupting victim T2
+outcomes: [T1 finished normally, T2 interrupted (victim) → released B, T3 finished normally]
+all threads finished: ✔, cycle now: []

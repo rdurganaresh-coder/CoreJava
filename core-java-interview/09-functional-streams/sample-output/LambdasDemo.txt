@@ -1,0 +1,40 @@
+
+=== 1. Capture and identity ===
+non-capturing lambda: same instance every time             true ✔
+capturing lambda: new instance per evaluation              false ✔
+lambda mutates an instance field                           2 ✔
+this inside a lambda = enclosing object                    "outer" ✔
+lambda class is hidden (spun by LambdaMetafactory)         true ✔
+a cast supplies the target type                            true ✔
+
+=== 2. Core interfaces ===
+Consumer.andThen                                           [x, y] ✔
+Integer + Integer + String: numbers add FIRST (4+3), then concat "7A" ✔
+BinaryOperator.maxBy                                       9 ✔
+Predicate.not(String::isEmpty)                             [a, b] ✔
+and / or / negate                                          "true,false,true" ✔
+Predicate.isEqual("a")                                     true ✔
+primitive specialisations (no boxing)                      42 ✔
+
+=== 3. Composition ===
+plus1.andThen(times2).apply(3) = (3+1)*2                   8 ✔
+plus1.compose(times2).apply(3) = 3*2+1                     7 ✔
+Function.identity()                                        "same" ✔
+comparingInt(length).thenComparing(reverseOrder())         [c, a, cc, bb, ddd] ✔
+Comparator.nullsLast                                       [a, b, null] ✔
+
+=== 4. Method references: four kinds ===
+static Integer::parseInt                                   12 ✔
+bound prefix::concat                                       "pre-fix" ✔
+unbound String::compareToIgnoreCase                        0 ✔
+constructor int[]::new                                     5 ✔
+bound reference on null fails at CREATION time             threw NullPointerException ✔
+an equivalent lambda only fails when called                ✔
+
+=== 5. Custom functional interface, currying, memoisation ===
+TriFunction                                                24 ✔
+currying: add10.apply(5)                                   15 ✔
+memoised fib(90)                                           2880067194370816120 ✔
+recursive computeIfAbsent on HashMap                       threw ConcurrentModificationException ✔
+
+checks passed: 28, failed: 0  ✔ ALL OK

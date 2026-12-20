@@ -1,0 +1,25 @@
+
+=== 1. Full initialisation order for new Child() ===
+order                                                      [1 Parent static field, 2 Parent static block, 3 Child static field, 4 Child static block, 5 Parent instance field, 6 Parent instance block, 7 Parent constructor, 8 Child instance field, 9 Child instance block, 10 Child constructor] ✔
+second new Child(): static parts don't run again           6 ✔
+
+=== 2. Calling an overridable method from a constructor ===
+Derived.describe() ran before Derived's field initialisers "name=null, id=7" ✔
+
+=== 3. What triggers class initialisation ===
+reading a compile-time constant: no init                   [] ✔
+Config.class and new Config[3]: no init                    [] ✔
+reading a non-constant static: init                        [Config initialised] ✔
+SubConfig.CONSTANT (inherited constant): nothing           [] ✔
+new SubConfig(): only SubConfig (parent already done)      [SubConfig initialised] ✔
+
+=== 4. Static methods are hidden, not overridden ===
+ab.me() (dynamic dispatch)                                 "B" ✔
+A.who() via the static type A                              "A" ✔
+calling a static method through a null reference works     "A" ✔
+
+=== 5. Constructor chaining ===
+new Pizza()                                                "medium+cheese" ✔
+new Pizza("large", false)                                  "large" ✔
+
+checks passed: 13, failed: 0  ✔ ALL OK

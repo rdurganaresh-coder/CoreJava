@@ -1,0 +1,58 @@
+===== submit / invokeAll / invokeAny =====
+submit(Callable).get()                                 42
+submit(Runnable, result).get()                         fixed-result
+invokeAll (waits for all, keeps order)                 [A, B, C]
+invokeAny (first successful)                           B
+invokeAll(timeout 150ms)                               cancelled B cancelled 
+Future.state() / resultNow() (Java 19)                 SUCCESS / 42
+
+===== Exceptions: execute() vs submit() =====
+  execute(): uncaught handler got                      from execute
+  submit(): nothing printed until get()                
+  get() → ExecutionException cause                     from submit
+
+===== ThreadPoolExecutor: core=2, max=4, queue=2 → submit 8 slow tasks =====
+after task 1: poolSize / queue / rejected              1 / 0 / 0
+after task 2: poolSize / queue / rejected              2 / 0 / 0
+after task 3: poolSize / queue / rejected              2 / 1 / 0
+after task 4: poolSize / queue / rejected              2 / 2 / 0
+after task 5: poolSize / queue / rejected              3 / 2 / 0
+after task 6: poolSize / queue / rejected              4 / 2 / 0
+after task 7: poolSize / queue / rejected              4 / 2 / 1
+after task 8: poolSize / queue / rejected              4 / 2 / 2
+   → tasks 1-2 start core threads, 3-4 queue, 5-6 add non-core threads, 7-8 are rejected
+getCompletedTaskCount / getLargestPoolSize             6 / 4
+after keepAlive (1s): poolSize shrinks back to core    2
+allowCoreThreadTimeOut(true) → poolSize                0
+prestartAllCoreThreads() started                       2 → poolSize 2
+
+===== Unbounded queue: max pool size is NEVER used =====
+100 tasks, core=2, max=50, unbounded queue → poolSize  2, queued 98
+
+===== Rejection policies (core=1, max=1, queue=1, 3 tasks) =====
+AbortPolicy                                            threw RejectedExecutionException; ran [task1, task2(queued)]
+CallerRunsPolicy                                       ran [task3 on main, task1, task2(queued)]
+DiscardPolicy                                          ran [task1, task2(queued)]
+DiscardOldestPolicy                                    ran [task1, task3 on pool-6-thread-1]
+
+===== Hooks: beforeExecute / afterExecute / terminated =====
+   beforeExecute on pool-7-thread-1
+   task body
+   afterExecute, error = null
+   beforeExecute on pool-7-thread-1
+   afterExecute, error = java.lang.IllegalStateException: surfaced by afterExecute
+   terminated()
+
+===== shutdown() vs shutdownNow() =====
+submit after shutdown()                                RejectedExecutionException
+awaitTermination(2s) (queued tasks still run)          true
+shutdownNow() → never-started tasks returned           4
+isShutdown / awaitTermination(1s)                      true / true
+
+===== Executors factories =====
+newFixedThreadPool(3)                                  ThreadPoolExecutor core=3 max=3 queue=LinkedBlockingQueue
+newCachedThreadPool()                                  ThreadPoolExecutor core=0 max=MAX_INT queue=SynchronousQueue
+newSingleThreadExecutor()                              AutoShutdownDelegatedExecutorService
+newScheduledThreadPool(2)                              ScheduledThreadPoolExecutor core=2 max=MAX_INT queue=DelayedWorkQueue
+newWorkStealingPool()                                  ForkJoinPool parallelism=2
+newVirtualThreadPerTaskExecutor()                      ThreadPerTaskExecutor

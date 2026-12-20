@@ -1,0 +1,39 @@
+
+=== 1. Records: generated members ===
+compact constructor normalised the scale                   "10.50" ✔
+toString                                                   "Money[amount=10.50, currency=INR]" ✔
+equals by value (after normalisation)                      true ✔
+hashCode consistent with equals                            true ✔
+plus returns a new record                                  "11.50" ✔
+validation in compact constructor                          threw NullPointerException ✔
+currency mismatch                                          threw IllegalArgumentException ✔
+records are final and extend Record                        "true Record" ✔
+accessor names have no get prefix                          [amount, currency] ✔
+
+=== 2. Shallow immutability and arrays ===
+plain record: caller's list change leaks in                [a, b] ✔
+defensive copy in compact constructor                      [a, b] ✔
+record with array: equals compares references              false ✔
+fixed with Arrays.equals                                   true ✔
+
+=== 3. Sealed + exhaustive switch ===
+area(Rectangle(2,3))                                       6.0 ✔
+area(Triangle(4,5))                                        10.0 ✔
+Shape permitted subclasses                                 [Circle, Rectangle, Triangle] ✔
+
+=== 4. Nested record patterns with guards ===
+vertical                                                   "vertical line at x=3" ✔
+horizontal                                                 "horizontal line at y=2" ✔
+sloped                                                     "sloped line" ✔
+red point                                                  "red point 1,2" ✔
+green point                                                "other colored point" ✔
+blank string guard                                         "blank string" ✔
+negative int guard                                         "negative" ✔
+null case                                                  "null" ✔
+default                                                    "unknown Double" ✔
+
+=== 5. instanceof patterns and flow scoping ===
+binding in scope after the negated test                    7 ✔
+record pattern in instanceof                               9 ✔
+
+checks passed: 27, failed: 0  ✔ ALL OK

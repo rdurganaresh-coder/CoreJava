@@ -1,0 +1,23 @@
+
+=== String coding problems ===
+reverse("hello")                                           "olleh" ✔
+isPalindrome("A man, a plan, a canal: Panama")             true ✔
+isPalindrome("race a car")                                 false ✔
+isAnagram("listen", "silent")                              true ✔
+firstNonRepeating("swiss")                                 w ✔
+firstNonRepeating("aabb")                                  _ ✔
+compress("aaabbbbcc")                                      "a3b4c2" ✔
+compress("abc") (not shorter)                              "abc" ✔
+longestUniqueSubstring("abcabcbb")                         3 ✔
+longestUniqueSubstring("pwwkew")                           3 ✔
+reverseWords                                               "blue is sky the" ✔
+vowels vs consonants of "Hello World"                      {false=7, true=3} ✔
+permutations("abc") count                                  6 ✔
+isRotation("waterbottle", "erbottlewat")                   true ✔
+longestPalindrome("babad")                                 "bab" ✔
+longestPalindrome("cbbd")                                  "bb" ✔
+atoi("  -42abc")                                           -42 ✔
+atoi("99999999999") clamps                                 2147483647 ✔
+sort characters                                            "abcd" ✔
+
+checks passed: 19, failed: 0  ✔ ALL OK

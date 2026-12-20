@@ -1,0 +1,17 @@
+===== 1. Deadlock with synchronized =====
+findDeadlockedThreads() found                      2 threads
+   "T1" BLOCKED waiting for java.lang.Object@31cefde0 held by "T2"
+   "T2" BLOCKED waiting for java.lang.Object@37f8bb67 held by "T1"
+
+===== 2. Deadlock with ReentrantLock (ownable synchronizers) =====
+findDeadlockedThreads() found                      4 threads
+   "T1" BLOCKED waiting for java.lang.Object@31cefde0 held by "T2"
+   "T2" BLOCKED waiting for java.lang.Object@37f8bb67 held by "T1"
+   "T3" WAITING waiting for java.util.concurrent.locks.ReentrantLock$NonfairSync@7a07c5b4 held by "T4"
+   "T4" WAITING waiting for java.util.concurrent.locks.ReentrantLock$NonfairSync@246b179d held by "T3"
+
+===== 3. Fix A: global lock ordering (bank transfers) =====
+300k random transfers finished; total balance      3000 ✔ conserved, no deadlock
+
+===== 4. Fix B: tryLock with timeout + randomized back-off =====
+2 threads × 1000 opposite-order acquisitions       2000 completed ✔ (no deadlock)

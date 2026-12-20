@@ -1,0 +1,10 @@
+
+=== Mini JSON serializer ===
+primitives and null                                        "[1,2.5,true,"x"]null" ✔
+record with @JsonName                                      "{"city":"Pune","zip":"411001"}" ✔
+class hierarchy, escaping, arrays, maps, enums, Optional, @JsonIgnore, transient, static "{"id":1,"name":"Ravi \"RK\"","scores":[90,85],"addresses":[{"city":"Pune","zip":"411001"}],"roles":{"admin":"ACTIVE"},"nickname":null}" ✔
+linked nodes (no cycle)                                    "{"name":"a","next":{"name":"b","next":null}}" ✔
+cycle a → b → a detected                                   threw IllegalStateException ✔
+control characters escaped                                 ""tab\there\nnew"" ✔
+
+checks passed: 6, failed: 0  ✔ ALL OK

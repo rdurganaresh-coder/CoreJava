@@ -1,0 +1,53 @@
+
+=== 1. NIO.2 Files basics ===
+readString                                                 "alpha
+beta
+gamma
+" ✔
+readAllLines                                               [alpha, beta, gamma] ✔
+lines() is lazy; filter + count                            3 ✔
+APPEND option                                              4 ✔
+size in bytes                                              23 ✔
+copy + mismatch (-1 = identical)                           -1 ✔
+move: old gone, new exists                                 "false/true" ✔
+Files.delete on a missing file throws (File.delete just returns false) threw NoSuchFileException ✔
+deleteIfExists on missing                                  false ✔
+
+=== 2. Path operations ===
+resolve                                                    "/srv/app/logs/a.log" ✔
+normalize removes . and ..                                 "/srv/app/conf" ✔
+relativize                                                 "logs/a.log" ✔
+getFileName / getParent / getNameCount                     "app,/srv,2" ✔
+path traversal check: still under base?                    false ✔
+
+=== 3. Walking a directory tree ===
+Files.walk + filter *.java                                 [one.java, two.java] ✔
+walkFileTree visited directories                           3 ✔
+
+=== 4. Decorators: Data streams over byte arrays ===
+read back int/double/UTF in the same order                 "42,3.5,héllo" ✔
+bytes written (4 + 8 + 2-byte length + 6)                  20 ✔
+BufferedReader(InputStreamReader(...)).lines()             [x, y] ✔
+PrintWriter over StringWriter                              "k=7" ✔
+UTF-8 vs ISO-8859-1 byte length of "é"                     "2 vs 1" ✔
+default charset (UTF-8 since JDK 18)                       "UTF-8" ✔
+
+=== 5. Buffering: system calls per byte vs per 8 KB ===
+read() byte-by-byte 300 KB: unbuffered vs buffered (ms)    "73 vs 13"
+buffered is faster                                         ✔
+
+=== 6. ByteBuffer: position, limit, flip, compact ===
+after put(5): position/limit                               "5/8" ✔
+after flip(): position/limit                               "0/5" ✔
+read 2 bytes                                               "he" ✔
+compact(): unread 'llo' moved to start, position=3         "3 first=l" ✔
+clear(): position/limit                                    "0/8" ✔
+allocateDirect is off-heap                                 true ✔
+put past the limit                                         threw BufferOverflowException ✔
+
+=== 7. FileChannel and memory-mapped files ===
+read longs through the mapping                             "123456789,987654321" ✔
+change made via the mapping is in the file                 42 ✔
+transferTo copied all bytes                                16 ✔
+
+checks passed: 33, failed: 0  ✔ ALL OK

@@ -1,0 +1,44 @@
+===== AtomicInteger: every method =====
+get()                                            10
+getAndIncrement() / now                          10 / 11
+incrementAndGet()                                12
+getAndDecrement() / decrementAndGet()            12 / 10
+getAndAdd(5) / addAndGet(5)                      10 / 20
+getAndSet(100)                                   20 → 100
+compareAndSet(100, 200)                          true → 200
+compareAndSet(100, 300) (stale expectation)      false → 200
+compareAndExchange(999, 1) returns witness       200
+updateAndGet(v -> v * 2)                         400
+getAndUpdate(v -> v + 1)                         400 → 401
+accumulateAndGet(1000, Math::max)                1000
+getAndAccumulate(3, (a,b) -> a % b)              1000 → 1
+lazySet(7) / setRelease / getAcquire             7 / 8 / 8
+weakCompareAndSetVolatile(42, 43) (may fail spuriously) false → 8
+
+===== CAS retry loop by hand =====
+10 × addCapped(1, max 100) from 95               100
+
+===== AtomicBoolean: run-once =====
+8 threads racing compareAndSet(false,true) → init runs 1 ✔
+
+===== AtomicReference: immutable state swap =====
+updateAndGet extends range                       Range[lo=0, hi=15]
+getAndSet / compareAndSet by identity            Range[lo=0, hi=15] → Range[lo=1, hi=2]
+
+===== Atomic arrays & field updaters & VarHandle =====
+AtomicIntegerArray                               [0, 1, 10]
+AtomicLongFieldUpdater on volatile field         500
+VarHandle getAndAdd on plain field               25
+
+===== ABA problem =====
+plain CAS(A→C) after A→B→A succeeds?             true  ← ABA went unnoticed
+stamped CAS(A→C, expected stamp 0) succeeds?     false  ← ABA detected ✔ (stamp is 2)
+TRAP: CAS compares REFERENCES (==): CAS(1000→1, ..) false  ← two different Integer(1000) objects
+AtomicMarkableReference logical delete mark      true
+
+===== LongAdder vs AtomicLong under contention (8 threads × 2M increments) =====
+AtomicLong  total / time                         16000000 / 324 ms
+LongAdder   sum   / time                         16000000 / 87 ms
+speed-up                                         3.7x (bigger with more cores)
+sumThenReset() / after                           16000000 / 0
+LongAccumulator(max)                             99

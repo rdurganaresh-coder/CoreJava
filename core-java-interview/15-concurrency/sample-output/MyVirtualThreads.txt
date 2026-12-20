@@ -1,0 +1,12 @@
+── 1. A continuation keeps its stack across yields (and can resume on another carrier) ──
+   walker finished: localSum = 15 (stack frames were saved on the heap between yields)
+   carriers it was remounted on: [carrier-1, carrier-0, carrier-1, carrier-0, carrier-1]
+── 2. 10,000 virtual threads sleeping 1 s each on 2 carrier threads ──
+   10,000 finished in 1072 ms on 2 carriers (blocking each carrier would take 5,000 s), mounts=20,000 ✔
+── 3. Coordination by parking: 1,000 waiters on a MyVLatch, released by one countDown ──
+   before countDown: released=0, carriers still free (only 2 exist, 1,000 waiters are parked)
+   after countDown: released=1000 ✔
+── 4. PINNING: sleeping while holding a monitor ──
+   8 tasks × sleep(200ms), no lock held:           202 ms (all unmount, run concurrently)
+   8 tasks × sleep(200ms) inside synchronized:     801 ms (yield fails "Pinned: MONITOR" → carrier blocked; 8 pinned blocks)
+   That is exactly the JDK 21–23 problem that JEP 491 (JDK 24) removed for synchronized.

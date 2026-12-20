@@ -1,0 +1,4 @@
+logical: [A, B, C, D]   raw: C D _(T) _ _ _ A(H) B 
+logical: [A, B, C, D, E, F, G]   raw: C D E F G _(T) A(H) B 
+after grow cap=16  raw: A(H) B C D E F G H _(T) _ _ _ _ _ _ _ 
+100,000 random ops match java.util.ArrayDeque ✔ (size=40, cap=512)

@@ -1,0 +1,11 @@
+
+=== Lambdas built manually with LambdaMetafactory ===
+f.apply("hello")                                           10 ✔
+generated class is hidden                                  true ✔
+generated class name contains $$Lambda: com.javaprep.functionalstreams.MyLambdaFactory$$Lambda/0x00007fc848000c10 ✔
+it implements Function                                     true ✔
+capturing: add100.apply(1) / add5.apply(1)                 "101 / 6" ✔
+each metafactory call spins a NEW class (javac links a call site once and reuses it) false ✔
+a javac lambda's class is hidden too                       true ✔
+
+checks passed: 7, failed: 0  ✔ ALL OK

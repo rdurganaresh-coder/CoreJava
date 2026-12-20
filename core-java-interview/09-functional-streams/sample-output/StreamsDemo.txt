@@ -1,0 +1,61 @@
+
+=== 1. Laziness and vertical execution ===
+nothing runs before the terminal op                        [] ✔
+findFirst: element-by-element, stops early                 [f1, f2, m2] ✔
+result                                                     20 ✔
+reusing a stream                                           threw IllegalStateException ✔
+count() on a SIZED source may skip peek (JDK 9+)           "2 peeked=0" ✔
+infinite stream + limit                                    [1, 2, 4, 8, 16] ✔
+iterate(seed, hasNext, next)                               [1, 3, 9, 27] ✔
+
+=== 2. Intermediate operations ===
+flatMap skills                                             [crm, excel, java, k8s] ✔
+mapMulti (expand each n into n copies)                     [1, 2, 2, 3, 3, 3] ✔
+distinct keeps first occurrence                            [b, a, c] ✔
+sorted(comparing salary desc)                              [Asha, Bala] ✔
+skip(2).limit(2)                                           [3, 4] ✔
+takeWhile(< 4) on 1,2,5,3                                  [1, 2] ✔
+dropWhile(< 4) on 1,2,5,3                                  [5, 3] ✔
+filter vs takeWhile on 1,2,5,3                             [1, 2, 3] ✔
+mapToInt + sum                                             6 ✔
+sorted() on non-Comparable elements                        threw ClassCastException ✔
+
+=== 3. Terminal operations ===
+reduce(0, Integer::sum)                                    10 ✔
+reduce(BinaryOperator) on empty → Optional.empty           Optional.empty ✔
+3-arg reduce: total characters                             5 ✔
+WRONG identity in parallel: reduce(10, sum)                true ✔
+min / max                                                  "1/9" ✔
+allMatch on EMPTY stream                                   true ✔
+anyMatch on EMPTY stream                                   false ✔
+noneMatch                                                  true ✔
+toArray(String[]::new)                                     "String[]" ✔
+summaryStatistics                                          "4,42,18.0,108" ✔
+Stream.toList() is unmodifiable                            threw UnsupportedOperationException ✔
+Collectors.toList() is mutable (ArrayList in practice)     true ✔
+
+=== 4. Collectors ===
+joining(", ", "[", "]")                                    "[Asha, Bala, Chitra, Dev, Esha]" ✔
+groupingBy dept → counting (TreeMap)                       {ENG=2, HR=2, SALES=1} ✔
+groupingBy dept → averagingDouble salary                   "{ENG=110.0, HR=75.0, SALES=90.0}" ✔
+groupingBy dept → mapping(name)                            [Chitra, Esha] ✔
+groupingBy dept → maxBy salary                             "Esha" ✔
+filtering keeps empty groups (vs filter before)            "{ENG=2, HR=0, SALES=0}" ✔
+flatMapping skills per dept                                "[java, k8s]" ✔
+partitioningBy always has both keys                        2 ✔
+toMap with duplicate keys                                  threw IllegalStateException ✔
+toMap with merge function                                  "Asha+Bala" ✔
+toMap with a null value                                    threw NullPointerException ✔
+teeing(min, max)                                           "1..9" ✔
+collectingAndThen(toList, unmodifiable)                    true ✔
+custom Collector.of                                        "abc" ✔
+char frequency in insertion order                          "{m=1, i=4, s=4, p=2}" ✔
+
+=== 5. Parallel streams ===
+forEach(list::add) in parallel lost or crashed: size       "19950 (expected 20000)"
+collect/toList in parallel is correct and ordered          true ✔
+common pool parallelism = cores - 1 (min 1)                1 ✔
+threads used by a parallel stream                          [ForkJoinPool.commonPool-worker-N, main]
+Arrays.stream range                                        5 ✔
+
+checks passed: 47, failed: 0  ✔ ALL OK

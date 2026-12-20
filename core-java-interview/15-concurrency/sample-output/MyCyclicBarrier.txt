@@ -1,0 +1,9 @@
+── 4 parties × 1,000 rounds: every round all 4 must arrive before anyone continues ──
+  barrier tripped 1000 times ✔, early-release violations 0 ✔
+── Timeout breaks the barrier for everyone ──
+  [A:TimeoutException, B:BrokenBarrierException] ✔, isBroken=true
+  after reset(): isBroken=false ✔
+── Barrier action throws → barrier broken ──
+  [BrokenBarrierException, IllegalStateException] ✔
+── Monitor-based latch ──
+  5 waiters released after 3 countDowns: 5 ✔

@@ -1,0 +1,26 @@
+── 1. Default joiner, both succeed ──
+   user=alice, order=42 ✔
+── 2. One subtask fails → siblings cancelled, join() throws ExecutionException fast ──
+   join() → ExecutionException(inventory service down) after 104 ms ✔
+   slow sibling interrupted=true, its thread alive after close()=false ✔
+   slow subtask state: FAILED ✔
+── 3. anySuccessfulOrThrow: first success wins, losers interrupted ──
+   winner = mirror-50ms ✔
+   losers interrupted = 2 ✔
+── 4. allSuccessfulOrThrow: results in FORK order ──
+   [1, 4, 9, 16, 25] ✔
+── 5. Timeout ──
+   join() → TimeoutException after 201 ms ✔
+── 6. Owner confinement ──
+   fork() from another thread → WrongThreadException ✔
+── 7. ScopedValue: binding, rebinding, inheritance into forks, no leaks ──
+   before: isBound=false, orElse=none
+   inside run(): req-7
+   nested rebinding: req-7/retry
+   back in outer scope: req-7 ✔
+   [subtask sees req-7, subtask sees req-7, subtask sees req-7] ✔
+   after run(): isBound=false ✔
+   get() when unbound → NoSuchElementException ✔
+── 8. Interrupting the owner cancels the whole tree ──
+   owner's join() → InterruptedException ✔
+   children interrupted = 4 ✔, owner finished ✔

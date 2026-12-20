@@ -1,0 +1,22 @@
+
+=== Contract checker ===
+record Point                                               [] ✔
+Fuzzy(1), Fuzzy(2), Fuzzy(3)                               [transitive] ✔
+plain Objects (identity equality) never violate            [] ✔
+
+=== Composition keeps the contract (no ColorPoint extends Point) ===
+red.asPoint().equals(new Point(1,2))                       true ✔
+red.equals(new Point(1,2)) — different types, symmetric false true ✔
+
+=== Constant hashCode: correct but slow ===
+all 1000 entries retrievable                               777 ✔
+lookup time 1000 gets: constant hash vs Integer keys (ns)  "6321930 vs 120283"
+
+=== compareTo inconsistent with equals ===
+HashSet (uses equals) size                                 2 ✔
+TreeSet (uses compareTo) size                              1 ✔
+BigDecimal 2.0 vs 2.00 in HashSet                          2 ✔
+...in TreeSet                                              1 ✔
+Objects.equals(null, null)                                 true ✔
+
+checks passed: 11, failed: 0  ✔ ALL OK

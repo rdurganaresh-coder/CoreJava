@@ -1,0 +1,52 @@
+Q1  String pool                                → true false true
+Q2  String concat at run time                  → false
+Q3  String immutability                        → hello
+Q4  char arithmetic                            → 195c | cab
+Q5  Mixed + evaluation                         → 3345
+Q6  Integer cache                              → true false
+Q7  Long.equals with an int                    → false true true
+Q8  Ternary unboxing                           → NullPointerException
+Q9  Overloading with null                      → String
+Q10 Widening beats boxing                      → long
+Q11 Boxing beats varargs                       → Object
+Q12 Overload uses the static type              → Object
+Q13 finally overrides return                   → 2
+Q14 finally can't change a returned primitive  → 10
+Q15 Exception flow                             → ACDE
+Q16 Field hiding vs overriding                 → P C.m static P
+Q17 Overridable call in constructor            → 0
+Q18 Class wins over interface default          → Base
+Q19 Static counter                             → 3
+Q20 Post-increment assignment                  → 5
+Q21 Pre and post increment                     → 7 2
+Q22 Compound assignment cast                   → -126
+Q23 Integer overflow                           → -2147483648 | -2147483648
+Q24 Floating point                             → false | true
+Q25 Division by zero                           → Infinity -Infinity NaN
+Q26 Math.round                                 → 3 -2 -3
+Q27 Shift masking                              → 1 | 4294967296
+Q28 Switch fall-through                        → 23D
+Q29 List.remove overloads                      → [3]
+Q30 Arrays.asList is fixed-size                → [z, b] then UnsupportedOperationException
+Q31 Arrays.asList with int[]                   → 1
+Q32 HashSet with a mutable key                 → false 1
+Q33 HashMap null key                           → 2 1
+Q34 TreeSet uses compareTo, not equals         → [Java]
+Q35 ConcurrentModificationException            → ConcurrentModificationException
+Q36 The removal that does NOT throw            → [1, 3]
+Q37 Stream laziness                            → done
+Q38 Stream short-circuit order                 → fa fbb mbb
+Q39 Collectors.toMap duplicate keys            → IllegalStateException: Duplicate key a (attempted merging values ab and ac)
+Q40 Enum constructor timing                    → [ctor RED, ctor GREEN]
+Q41 Enum switch / values                       → 1 2
+Q42 equals without hashCode                    → 2
+Q43 Record equality                            → false
+Q44 Static method via null reference           → static P
+Q45 String switch and hashCode collision       → true | false
+Q46 StringBuilder equals                       → false | true
+Q47 split surprises                            → 2 2 0
+Q48 substring and charAt                       → terw5
+Q49 Lambda captures a value, not a variable    → 0 10 20
+Q50 Optional.orElse is eager                   → computed x
+
+50 puzzles evaluated

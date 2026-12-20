@@ -1,0 +1,10 @@
+
+=== File coding problems ===
+top 3 words (ties broken alphabetically)                   "[the=4, and=2, cat=2]" ✔
+k-way merge of sorted files                                [apple, banana, cherry, kiwi, mango, zebra] ✔
+tail -3 of a 10,000-line file                              [line 9998, line 9999, line 10000] ✔
+tail -5 of a 2-line file                                   [banana, cherry] ✔
+CSV with quotes and commas                                 [1, Doe, John, say "hi", , end] ✔
+line lengths                                               5 ✔
+
+checks passed: 6, failed: 0  ✔ ALL OK

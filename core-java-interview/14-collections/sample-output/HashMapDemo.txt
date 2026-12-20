@@ -1,0 +1,62 @@
+===== Basic operations =====
+put(Ravi,30) returns                     null
+put(Ravi,31) returns old                 30
+map                                      {null=0, Kiran=28, Ravi=31, Anu=25}
+get(Anu)                                 25
+get(missing)                             null
+get(null) (null key allowed)             0
+containsKey(Kiran)                       true
+containsValue(25) (O(n))                 true
+remove(null)                             0
+size() / isEmpty()                       3 / false
+putAll(other)                            {Kiran=28, Ravi=31, Yash=22, Zed=40, Anu=25}
+
+===== Java 8 default methods =====
+getOrDefault(Bob, -1)                    -1
+putIfAbsent(Anu, 99) returns             25  -> Anu=25
+putIfAbsent(Bob, 20) returns             null  -> Bob=20
+replace(Bob, 21) returns                 20
+replace(Bob, 99, 22) (wrong old)         false
+replace(Bob, 21, 22) (right old)         true
+remove(Bob, 0) (wrong value)             false
+remove(Bob, 22)                          true
+computeIfAbsent(Tom, k->k.length())      3
+computeIfPresent(Tom, v+100)             103
+computeIfPresent(Tom, ->null) removes    null contains=false
+compute(Anu, v==null?1:v+1)              26
+merge(Anu, 10, sum)                      36
+merge(New, 10, sum) (absent)             10
+replaceAll(v*2)                          {New=20, Kiran=56, Ravi=62, Yash=44, Zed=80, Anu=72}
+
+===== Views (keySet, values, entrySet) =====
+keySet()                                 [New, Kiran, Ravi, Yash, Zed, Anu]
+values()                                 [20, 56, 62, 44, 80, 72]
+entrySet()                               [New=20, Kiran=56, Ravi=62, Yash=44, Zed=80, Anu=72]
+keySet().remove(New) -> map              {Kiran=56, Ravi=62, Yash=44, Zed=80, Anu=72}
+values().removeIf(v>70) -> map           {Kiran=56, Ravi=62, Yash=44}
+entry.setValue writes through            {Kiran=56, Ravi=62, Yash=44}
+
+===== Iteration styles =====
+Kiran=56  Ravi=62  Yash=44   <- forEach(BiConsumer)
+iterator.remove() value==1               {Kiran=56, Ravi=62, Yash=44}
+
+===== Common patterns =====
+word count via merge                     {over=1, the=3, quick=1, lazy=1, jumps=1, end=1, brown=1, dog=1, fox=1}
+group by length (computeIfAbsent)        {3=[the, fox, the, dog, the, end], 4=[over, lazy], 5=[quick, brown, jumps]}
+
+===== Sorting a map =====
+by key (TreeMap copy)                    {brown=1, dog=1, end=1, fox=1, jumps=1, lazy=1, over=1, quick=1, the=3}
+by value desc, key asc                   [the=3, brown=1, dog=1, end=1, fox=1, jumps=1, lazy=1, over=1, quick=1]
+
+===== Collisions: "Aa" vs "BB" =====
+"Aa".hashCode() / "BB".hashCode()        2112 / 2112
+both stored (chained in 1 bucket)        {Aa=first, BB=second}
+
+===== Bad key (no equals/hashCode) =====
+get(new Emp("1"))                        null  <- lost!
+get(new EmpR("1"))                       record
+
+===== Immutable factories =====
+Map.ofEntries                            {a=1, b=2}
+put on Map.of                            UnsupportedOperationException
+HashMap.newHashMap(100) (Java 19)        0

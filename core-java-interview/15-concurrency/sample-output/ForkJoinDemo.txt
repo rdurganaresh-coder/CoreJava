@@ -1,0 +1,28 @@
+===== RecursiveTask sum of 1..20M =====
+sequential loop                                        200000010000000 in 16 ms
+ForkJoin (threshold 50k) parallelism=2                 200000010000000 in 34 ms ✔
+steal count (tasks taken from other workers' deques)   3
+(a plain sum is memory-bound; on few cores the split   overhead can exceed the gain. Speed-up grows with cores and per-element cost)
+
+===== Threshold matters =====
+threshold 100                                          71 ms, tasks ≈ 200000, steals=2
+threshold 10000                                        12 ms, tasks ≈ 2000, steals=3
+threshold 1000000                                      8 ms, tasks ≈ 20, steals=2
+
+===== RecursiveAction with invokeAll =====
+all 3.0 squared → distinct values                      [9.0]
+
+===== commonPool =====
+commonPool parallelism (cores - 1)                     1  (cores=2)
+ForkJoinPool.getCommonPoolParallelism()                1
+
+===== Parallel streams =====
+parallel count of multiples of 3                       666667
+threads used                                           [ForkJoinPool.commonPool-worker-N, main] (2 distinct)
+parallel forEach into ArrayList size (expected 100000) 30342 ✘ data race
+parallel .toList() size                                100000 ✔
+parallel reduce(0, Integer::sum) over 1..1000          500500
+WRONG identity: parallel reduce(10, sum) over 1..1000  500540  ← identity added once per chunk!
+
+===== Run a parallel stream inside a custom pool =====
+threads used inside custom pool                        ForkJoinPool-5-worker-N

@@ -1,0 +1,56 @@
+===== HashMap vs ConcurrentHashMap under 4 threads =====
+expected                                   40000
+HashMap (race, usually wrong)              39391
+synchronizedMap                            40000
+ConcurrentHashMap.merge                    40000
+
+===== ConcurrentHashMap API =====
+putIfAbsent(fig, 3)                        null
+computeIfAbsent(plum, 7)                   7
+replace(pear, 5, 6)                        true
+mappingCount()                             5
+search(first value > 6)                    plum  (some match)
+reduceValues(sum)                          26
+put(x, null)                               NullPointerException
+ConcurrentHashMap.newKeySet()              [a]
+
+===== CopyOnWriteArrayList =====
+add while iterating                        [L1, L2, L1-copy, L2-copy]
+addIfAbsent(L1)                            false
+addIfAbsent(L3)                            true
+iterator().remove()                        UnsupportedOperationException
+
+===== BlockingQueue: producer / consumer =====
+  consumed 1
+  produced 1  (queue=[1])
+  produced 2  (queue=[2])
+  produced 3  (queue=[2, 3])
+  consumed 2
+  produced 4  (queue=[3, 4])
+  produced 5  (queue=[4, 5])
+  consumed 3
+  consumed 4
+  consumed 5
+total consumed                             5
+offer(a)                                   true
+offer(b) when full                         false
+offer(b, 100ms) when full                  false
+remainingCapacity()                        0
+drainTo(list)                              [a]
+poll(50ms) on empty                        null
+
+===== PriorityBlockingQueue & DelayQueue =====
+PriorityBlockingQueue.take()               1
+DelayQueue.poll() immediately              null
+DelayQueue.take() (waits)                  soon
+DelayQueue.take() (waits)                  later
+
+===== ConcurrentSkipListMap / Set =====
+sorted                                     {10=a, 20=b, 30=c}
+ceilingKey(15)                             20
+headMap(25)                                {10=a, 20=b}
+ConcurrentSkipListSet                      [a, m, z]
+
+===== ConcurrentLinkedQueue / Deque =====
+ConcurrentLinkedQueue size (4x1000)        4000
+ConcurrentLinkedDeque                      [a, b, c]

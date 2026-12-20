@@ -1,0 +1,31 @@
+===== CountDownLatch: start gun + wait for completion =====
+workers waiting, getCount() of finished              4
+finished.await(1s)                                   true, getCount=0
+all workers started within                           78 µs of each other
+countDown() at 0 does nothing → getCount             0
+
+===== CyclicBarrier: 3 parties, 3 rounds, barrier action =====
+   ── barrier action: round 1 complete (run by party-0)
+   ── barrier action: round 2 complete (run by party-2)
+   ── barrier action: round 3 complete (run by party-0)
+barrier reused across rounds; isBroken()             false
+
+===== CyclicBarrier: a timeout breaks the barrier for everyone =====
+outcomes                                             [A: TimeoutException, B: BrokenBarrierException]
+isBroken() → reset()                                 true → isBroken=false
+
+===== Semaphore: limit concurrency to 3 of 10 tasks =====
+max tasks inside at once                             3 ✔
+tryAcquire(5) with 3 permits                         false, availablePermits=3
+release() without acquire → availablePermits         4  ← no ownership, count can grow
+drainPermits()                                       4 → available 0
+tryAcquire(100ms) on empty semaphore                 false
+
+===== Phaser: dynamic parties, 3 phases =====
+   ── onAdvance: phase 0 done, registered parties = 4
+   ── onAdvance: phase 1 done, registered parties = 3
+   ── onAdvance: phase 2 done, registered parties = 3
+phaser terminated at phase (negative = terminated)   -2147483645
+
+===== Exchanger: double buffering =====
+sum of 1..100 via 10 buffer swaps                    5050 ✔

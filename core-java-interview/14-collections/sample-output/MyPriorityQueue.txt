@@ -1,0 +1,7 @@
+heap array: [1, 10, 5, 40, 20, 30, 50]
+   level 0: 1 
+   level 1: 10 5 
+   level 2: 40 20 30 50 
+poll order: 1 5 10 20 30 40 50 
+max-heap via heapify, peek = 9
+100,000 random ops match java.util.PriorityQueue ✔ (size=89)

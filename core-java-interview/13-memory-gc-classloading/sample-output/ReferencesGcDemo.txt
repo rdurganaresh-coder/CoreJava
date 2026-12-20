@@ -1,0 +1,35 @@
+
+=== 1. Strong vs weak ===
+weakly reachable object cleared after GC                   true ✔
+object still strongly referenced survives                  true ✔
+
+=== 2. ReferenceQueue tells you when ===
+cleared reference was enqueued                             true ✔
+
+=== 3. Phantom references: get() is always null ===
+phantom.get()                                              null ✔
+phantom enqueued after the object died                     true ✔
+
+=== 4. Soft references survive ordinary GCs ===
+soft reference kept when memory is plentiful               true ✔
+    (soft refs are cleared only before an OutOfMemoryError — unpredictable as a cache policy)
+
+=== 5. WeakHashMap: entries vanish when keys are unreachable ===
+entry with an unreachable key removed                      true ✔
+entry with a live key kept                                 "kept" ✔
+TRAP: String literal keys are interned → never collected   1 ✔
+
+=== 6. Cycles are collected (no reference counting) ===
+an unreachable cycle is collected                          true ✔
+
+=== 7. Cleaner: deterministic close + safety net ===
+close() runs the cleanup immediately                       true ✔
+Cleaner frees it after GC (safety net)                     true ✔
+
+=== 8. GC activity counters ===
+collections triggered by allocating ~20 MB of short-lived arrays 7
+    G1 Young Generation        count=5 time=5 ms
+    G1 Concurrent GC           count=2 time=0 ms
+    G1 Old Generation          count=46 time=176 ms
+
+checks passed: 12, failed: 0  ✔ ALL OK

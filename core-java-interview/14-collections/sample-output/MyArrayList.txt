@@ -1,0 +1,9 @@
+growth with new MyArrayList<>()  : 10 15 22 33 49 
+growth with new MyArrayList<>(0) : 1 2 3 4 6 9 13 19 28 42 
+newLength(MAX-8, 1, huge)        : 2147483640  (past soft max → minimum growth only)
+newLength(MAX, 1, 0)             : OutOfMemoryError ✔ (int overflow detected)
+removeIf(x % 3 == 0)             : [1, 2, 4, 5, 7, 8, 10]
+addFirst(0) / addLast(99)        : [0, 1, 2, 4, 5, 7, 8, 10, 99]  getFirst=0 getLast=99
+reversed() view                  : [100, 99, 10, 8, 7, 5, 4, 2, 1, 0]   after rv.addFirst(100) original = [0, 1, 2, 4, 5, 7, 8, 10, 99, 100]
+sort() during iteration          : ConcurrentModificationException ✔ (sort bumps modCount)
+60,000 random ops (incl. removeIf, Java 21 sequenced ops, reversed view) match java.util.ArrayList ✔ (size=22)

@@ -1,0 +1,4 @@
+min=1
+after pop min=2
+top=7
+min=5

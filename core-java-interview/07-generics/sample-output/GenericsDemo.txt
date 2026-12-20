@@ -1,0 +1,36 @@
+
+=== 1. Erasure: one class at run time ===
+Box<String>.getClass() == Box<Integer>.getClass()          true ✔
+erased type of Box.get()                                   "Object" ✔
+erased type of Name.compareTo bridge                       [Object] ✔
+
+=== 2. What is NOT erased: generic signatures ===
+Field.getGenericType()                                     "java.util.List<java.lang.String>" ✔
+super type token TypeRef<List<Integer>>                    "java.util.List<java.lang.Integer>" ✔
+
+=== 3. Invariance vs covariant arrays ===
+Number[] numArr = new Integer[1]; numArr[0] = 3.14         threw ArrayStoreException ✔
+
+=== 4. PECS ===
+copy into List<Number>                                     [1, 2, 3, 2.5] ✔
+sum(List<Integer>) and sum(List<Double>)                   3.5 ✔
+fill(List<Object>) with Integers                           [0, 1, 2] ✔
+max(List<Timestamp>) needs Comparable<? super T>           9 ✔
+multiple bounds <T extends Number & Comparable<T>>         7 ✔
+
+=== 5. Wildcard capture and workarounds ===
+swap(List<?>) via a capture helper                         [c, b, a] ✔
+create(StringBuilder::new) instead of new T()              "x" ✔
+Array.newInstance gives a real String[]                    "String[]" ✔
+
+=== 6. Raw types and heap pollution ===
+the raw add succeeded                                      1 ✔
+...the failure appears later, at the read                  threw ClassCastException ✔
+generic varargs leak: String[] arr = pickTwo("a", "b")     threw ClassCastException ✔
+@SafeVarargs listOf is fine                                [x, y] ✔
+
+=== 7. Inference ===
+var + diamond → ArrayList<Object>                          2 ✔
+comparing((Person p) -> ...).reversed()                    "b" ✔
+
+checks passed: 20, failed: 0  ✔ ALL OK

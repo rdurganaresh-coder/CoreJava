@@ -1,0 +1,48 @@
+Q1  new Thread(r, "worker").run() → name seen inside r                 => main
+Q2  calling start() twice                                              => IllegalThreadStateException
+Q3  setDaemon(true) AFTER start()                                      => IllegalThreadStateException
+Q4  Thread.ofVirtual().unstarted(r).setDaemon(false)                   => IllegalArgumentException
+Q5  virtual thread setPriority(10) → getPriority()                     => 5
+Q6  thread created BY a daemon thread → isDaemon()                     => true
+Q7  Thread.currentThread().join(100) (joining yourself)                => returns after ~100 ms (join() without timeout = hang forever)
+Q8  interrupt(); Thread.interrupted(); Thread.interrupted()            => true, false
+Q9  interrupt() then sleep(1000) → result, flag afterwards             => InterruptedException, false
+Q10 interrupt() then new ArrayBlockingQueue<>(1).take()                => InterruptedException
+Q11 interrupt() then LockSupport.park() → returns? flag?               => returns immediately, flag=true
+Q12 o.wait() without synchronized(o)                                   => IllegalMonitorStateException
+Q13 o.notify() without synchronized(o)                                 => IllegalMonitorStateException
+Q14 Thread.holdsLock(o) inside synchronized(o)                         => true
+Q15 Integer lock = 0; lock++ → same object as before?                  => false  (synchronizing on it gives a DIFFERENT lock each time)
+Q16 two "LOCK" literals in different classes → same object?            => true  (interned: unrelated code shares your lock!)
+Q17 static synchronized running; call instance synchronized method     => true (returns at once: different locks)
+Q18 lock(); lock(); unlock() → isLocked, getHoldCount                  => true, 1
+Q19 unlock() from a thread that doesn't own it                         => IllegalMonitorStateException
+Q20 condition.await() without holding the lock                         => IllegalMonitorStateException
+Q21 readLock held, same thread calls writeLock().tryLock()             => false (upgrade impossible; lock() would deadlock)
+Q22 writeLock held, same thread calls readLock().tryLock()             => true (downgrade allowed)
+Q23 StampedLock: writeLock() twice in the same thread                  => tryWriteLock() = 0 (NOT reentrant; writeLock() would deadlock)
+Q24 new Semaphore(1); release() (never acquired) → availablePermits    => 2
+Q25 CountDownLatch(1): countDown() twice → getCount                    => 0
+Q26 CyclicBarrier(2).await() return value: first arrival, last arrival => 1, 0
+Q27 submit(() -> throw ISE) → future.get()                             => ExecutionException (exception hidden until get())
+Q28 future.cancel(true) on an already completed future                 => false
+Q29 invokeAny([fails, fails, returns "ok"])                            => ok
+Q30 submit() after shutdown()                                          => RejectedExecutionException
+Q31 TPE(core 2, max 10, UNBOUNDED queue) + 20 blocked tasks → poolSize => 2 (max is never reached)
+Q32 TPE(core 0, max 5, unbounded queue): does a task run? poolSize     => true, 1 (one worker is started for the queue)
+Q33 periodic task throws on run 2 → total runs after 300 ms            => 2 (silently cancelled)
+Q34 supplyAsync(throw IAE).handle((val, ex) -> type of ex)             => CompletionException wrapping IllegalArgumentException
+Q35 failed.thenApply(x -> {sb.append("ran"); ..}) runs?                => skipped=true
+Q36 failed.join() / failed.get()                                       => CompletionException / ExecutionException
+Q37 cf.complete("a"), cf.complete("b"), cf.join()                      => true, false, a
+Q38 CompletableFuture.allOf(a, b).join()                               => null
+Q39 slow.orTimeout(50ms).join(); slow.isDone(); did the supplier keep running? => CompletionException; true; true (not cancelled!)
+Q40 completedFuture(1).thenApply(x -> thread name)                     => main (the caller)
+Q41 ai=5: getAndIncrement(), incrementAndGet()                         => 5, 7
+Q42 AtomicReference<Integer>(1000).compareAndSet(1000, 1)              => false (compares REFERENCES; 1000 is not cached)
+Q43 AtomicReference<Integer>(100).compareAndSet(100, 1)                => true (Integer cache -128..127 → same object)
+Q44 ThreadLocal set in main → get() in another thread                  => null
+Q45 InheritableThreadLocal set in main → get() in child                => parent
+Q46 new ConcurrentHashMap<>().put("k", null)                           => NullPointerException
+Q47 CHM: put new keys while iterating keySet()                         => no exception, size=4
+Q48 unpark(self) BEFORE park() → park blocks?                          => no, returned in 2 µs (permit remembered)

@@ -1,0 +1,6 @@
+list:            [1 <-> 2 <-> 3 <-> 4 <-> 5]
+addFirst/add(3): [0 <-> 1 <-> 2 <-> 99 <-> 3 <-> 4 <-> 5]
+middle():        99
+reverse():       [5 <-> 4 <-> 3 <-> 99 <-> 2 <-> 1 <-> 0]
+descending:      0 1 2 99 3 4 5 
+20,000 random ops match java.util.LinkedList ✔ (size=27)

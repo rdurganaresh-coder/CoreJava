@@ -1,0 +1,4 @@
+n=         0  fork/join mergesort    2 ms | Arrays.sort    0 ms | Arrays.parallelSort    0 ms  ✔ identical
+n=         1  fork/join mergesort    0 ms | Arrays.sort    0 ms | Arrays.parallelSort    0 ms  ✔ identical
+n=    10,000  fork/join mergesort    3 ms | Arrays.sort    1 ms | Arrays.parallelSort    0 ms  ✔ identical
+n= 3,000,000  fork/join mergesort  271 ms | Arrays.sort  227 ms | Arrays.parallelSort  219 ms  ✔ identical

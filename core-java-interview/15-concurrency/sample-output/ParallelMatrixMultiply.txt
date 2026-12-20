@@ -1,0 +1,1 @@
+400x400: sequential 18 ms | parallel stream 10 ms | 2-thread blocked pool 13 ms | identical ✔

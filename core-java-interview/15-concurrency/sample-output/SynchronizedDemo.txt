@@ -1,0 +1,24 @@
+===== Race condition on count++ =====
+expected                                         1000000
+unsynchronized count++                           995109  ← lost updates ✘
+synchronized count++                             1000000 ✔
+
+===== Reentrancy =====
+synchronized outer→inner→outer… depth 10         10 (no self-deadlock ✔)
+
+===== Static and instance locks are DIFFERENT locks =====
+instance method while static lock is held        true (not blocked ✔)
+
+===== wait/notify ping-pong (strict alternation) =====
+ping pong ping pong ping pong 
+
+===== wait()/notify() without holding the lock =====
+o.wait() outside synchronized(o)                 IllegalMonitorStateException
+o.notify() outside synchronized(o)               IllegalMonitorStateException
+
+===== sleep() keeps the lock, wait() releases it =====
+other thread could enter while holder sleep()s?  false
+other thread could enter while holder wait()s?   true
+
+===== Bounded buffer with wait/notifyAll =====
+sum of 1..10000 passed through capacity-4 buffer 50005000 ✔

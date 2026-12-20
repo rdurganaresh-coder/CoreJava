@@ -1,0 +1,23 @@
+===== Creating virtual threads =====
+isVirtual / isDaemon / state of unstarted                  true / true / NEW
+toString() shows the carrier                               VirtualThread[#23]/runnable@ForkJoinPool-1-worker-1
+
+===== 100,000 tasks that each block for 1 second =====
+virtual threads: total time                                1494 ms ✔
+platform pool of 200, only 2,000 tasks: total time         10029 ms  (≈ 2000/200 × 1s)
+
+===== A virtual thread can resume on a DIFFERENT carrier =====
+carriers one virtual thread ran on during 50 sleeps        [ForkJoinPool-1-worker-1, ForkJoinPool-1-worker-2]
+
+===== Limit concurrency with a Semaphore (not with a pool) =====
+1,000 virtual threads, max concurrent 'DB calls'           10 ✔
+
+===== Pinning: blocking inside synchronized (JDK 21–23) =====
+carrier threads (≈ cores)                                  2
+synchronized + sleep(100ms), 8 × carriers tasks            804 ms  ← carriers PINNED, tasks run in waves
+ReentrantLock + sleep(100ms), same tasks                   101 ms  ← virtual threads unmount ✔
+   (each task uses its OWN lock, so there is no contention: the slowdown is pure pinning.
+    On JDK 24+ (JEP 491) both lines are fast. Detect pinning with JFR jdk.VirtualThreadPinned.)
+
+===== CPU-bound work: no magic =====
+16 CPU-heavy tasks: virtual / platform(cores)              313 ms / 306 ms  (similar: still 2 cores)

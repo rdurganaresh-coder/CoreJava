@@ -1,0 +1,26 @@
+
+=== 1. A failing static initialiser ===
+first use → ExceptionInInitializerError                    threw ExceptionInInitializerError ✔
+second use → NoClassDefFoundError                          threw NoClassDefFoundError ✔
+
+=== 2. Class initialisation is thread-safe (lazy holder idiom) ===
+8 racing threads → constructed once                        1 ✔
+all got the same instance                                  1 ✔
+
+=== 3. Modules at run time ===
+String's module                                            "java.base" ✔
+java.base exports java.lang                                true ✔
+java.base does not export jdk.internal.misc                false ✔
+our code is in the unnamed module (class path)             false ✔
+boot layer contains java.sql                               true ✔
+number of modules in the boot layer                        62
+
+=== 4. ServiceLoader discovery ===
+installed FileSystemProviders found via ServiceLoader      2
+JDK's zip file-system provider is registered               true ✔
+no Greeter providers registered → empty                    false ✔
+
+=== 5. Loader chain of the context class loader ===
+app → platform → bootstrap                                 [app, platform, bootstrap (null)] ✔
+
+checks passed: 12, failed: 0  ✔ ALL OK

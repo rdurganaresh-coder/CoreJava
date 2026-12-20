@@ -1,0 +1,19 @@
+
+=== Parking lot LLD ===
+car gets a MEDIUM spot on floor 0                          "0/MEDIUM" ✔
+2nd bike: small spot on floor 0 taken → upsized to MEDIUM on floor 0 "0/MEDIUM" ✔
+2nd truck goes to floor 1                                  1 ✔
+no LARGE spots left → third truck rejected                 Optional.empty ✔
+same plate can't park twice                                threw IllegalStateException ✔
+car parked 2h05m → 3 hours × ₹40                           120 ✔
+bike parked 2h15m → rounded up to 3 hours × ₹10            30 ✔
+ticket can't be reused                                     threw IllegalArgumentException ✔
+display board received updates: [MEDIUM=3, SMALL=1, MEDIUM=2, LARGE=1, LARGE=0, MEDIUM=3, SMALL=2] ✔
+
+=== Thread safety: 50 cars race for the remaining spots ===
+parked / rejected                                          "30 / 20" ✔
+no spot was double-booked                                  30 ✔
+free MEDIUM count is consistent                            0 ✔
+unused variables kept for the walkthrough                  7
+
+checks passed: 12, failed: 0  ✔ ALL OK

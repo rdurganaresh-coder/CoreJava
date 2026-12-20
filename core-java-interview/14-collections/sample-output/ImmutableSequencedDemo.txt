@@ -1,0 +1,41 @@
+===== Factory methods =====
+List.of                                [1, 2, 3]
+Set.of (order randomized per run)      [c, a, b]
+Map.of / ofEntries                     {x=1, y=2} / {p=1, q=2}
+List.of(...).add(4)                    UnsupportedOperationException
+List.of(...).set(0, 9)                 UnsupportedOperationException
+List.of(1, null)                       NullPointerException
+Set.of("a", "a") duplicates            IllegalArgumentException
+Map.of("k",1,"k",2) dup keys           IllegalArgumentException
+List.of(...).contains(null)            NullPointerException
+
+===== copyOf vs unmodifiable view =====
+unmodifiableList view                  [a, b]  <- sees change
+List.copyOf                            [a]  <- truly immutable
+List.copyOf(immutable) same instance?  true
+
+===== Stream collectors =====
+stream.toList() (Java 16)              [2, 4, 6, 8, 10]
+stream.toList().add                    UnsupportedOperationException
+Collectors.toList() (mutable)          [1, 2, 3]
+toUnmodifiableSet()                    [2, 1]
+
+===== Shallow immutability =====
+List.of(StringBuilder) mutated inside  [hi!!]
+
+===== SequencedCollection (Java 21) =====
+ArrayList addFirst/addLast             [1, 2, 3, 4]
+getFirst / getLast                     1 / 4
+reversed() view                        [4, 3, 2, 1]
+reversed().addFirst(5) -> original     [1, 2, 3, 4, 5]
+removeFirst / removeLast               1 / 5 -> [2, 3, 4]
+Deque.reversed()                       [c, b, a]
+TreeSet getFirst/getLast               1 / 3
+TreeSet.addFirst (not allowed)         UnsupportedOperationException
+
+===== SequencedMap (Java 21) =====
+putFirst(a)                            {a=1, b=2, c=3}
+firstEntry / lastEntry                 a=1 / c=3
+sequencedKeySet().reversed()           [c, b, a]
+pollLastEntry()                        c=3 -> {a=1, b=2}
+TreeMap.reversed()                     {2=two, 1=one}

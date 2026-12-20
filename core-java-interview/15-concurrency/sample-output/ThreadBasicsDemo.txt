@@ -1,0 +1,38 @@
+===== 6 ways to run code on another thread =====
+  1. subclass Thread → Thread-0
+  2. Runnable lambda → worker-2
+  3. Callable via ExecutorService → pool-1-thread-1
+  4. Thread.ofPlatform() → builder-7
+  5. Thread.ofVirtual() → VirtualThread[#22,vt-1]/runnable@ForkJoinPool-1-worker-1
+  6. CompletableFuture.supplyAsync → Thread-1
+
+===== start() vs run() =====
+  running on: main
+  running on: the-new-thread
+start() a second time                        IllegalThreadStateException
+
+===== Lifecycle states =====
+after new                                    NEW
+inside lock.wait()                           WAITING
+inside sleep(200)                            TIMED_WAITING
+trying to enter a held monitor               BLOCKED
+after run() returns                          TERMINATED
+
+===== join with timeout =====
+join(Duration.ofMillis(100)) returned        false  (still alive=true)
+
+===== Properties =====
+default name / threadId                      Thread-4 / 29
+priority (MIN/NORM/MAX = 1/5/10)             5
+daemon inherited from main?                  false
+setDaemon(true) before start → isDaemon      true
+virtual: isDaemon / priority / isVirtual     true / 5 / true
+Thread.holdsLock(lock) outside sync          false
+Thread.holdsLock(lock) inside sync           true
+
+===== Uncaught exceptions =====
+handler caught in bad-thread                 java.lang.IllegalStateException: boom
+submit(): exception only visible via get()   java.lang.IllegalStateException: hidden in Future
+
+===== Daemon threads die with the JVM =====
+daemon thread running, main finishing        JVM exits anyway ✔

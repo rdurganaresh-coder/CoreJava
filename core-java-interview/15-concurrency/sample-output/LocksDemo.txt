@@ -1,0 +1,36 @@
+===== ReentrantLock methods =====
+getHoldCount after lock() x2                       2
+isHeldByCurrentThread / isLocked / isFair          true / true / false
+hasQueuedThreads / getQueueLength                  true / 1
+waiter thread state (parked)                       WAITING
+after unlock() x2: isLocked                        false
+unlock() when not owner                            IllegalMonitorStateException
+
+===== tryLock / tryLock(timeout) / lockInterruptibly =====
+tryLock() while owned elsewhere                    false
+tryLock(200ms) while owned elsewhere               false after 200 ms
+lockInterruptibly() interrupted                    InterruptedException ✔
+
+===== Fair vs non-fair: acquisitions by 4 threads in 300 ms =====
+non-fair (default)                                 [1713629, 1620858, 1536981, 1627130] total=6498598
+fair                                               [240240, 115101, 180798, 118459] total=654598
+
+===== Condition: bounded buffer with notFull / notEmpty =====
+sum through capacity-3 buffer (1..5000)            12502500 ✔
+await() without holding the lock                   IllegalMonitorStateException
+awaitNanos(50ms) returns remaining (<=0 = timeout) -210588
+
+===== ReentrantReadWriteLock =====
+max readers holding the read lock simultaneously   4 ✔ (shared)
+downgrade write→read: isWriteLocked / readHolds    false / 1 ✔
+upgrade attempt: tryLock(100ms) on write lock      false (blocked by the reader)
+(blocking writeLock().lock() while reading would DEADLOCK) 
+
+===== StampedLock optimistic read =====
+distance with no writers (optimistic, validated)   5.0  optimistic hits=1 fallbacks=0
+under concurrent writes                            optimistic hits=199999 fallbacks to readLock=2
+tryConvertToWriteLock(optimistic stamp) succeeds?  true
+
+===== LockSupport park/unpark (permit is remembered) =====
+park() returned immediately                        unpark came first ✔
+LockSupport.getBlocker(thread)                     my-blocker-object

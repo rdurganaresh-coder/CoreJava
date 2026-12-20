@@ -1,0 +1,20 @@
+
+=== 1. Mark–sweep ===
+freed: the unreachable cycle D⇄E                           [D, E] ✔
+after A drops B: B and C freed                             [B, C] ✔
+heap now                                                   "[A]" ✔
+
+=== 2. Copying collector: cost ∝ live objects ===
+objects copied (root + 10 referenced)                      11 ✔
+allocation resumes right after the live objects (compacted) 12 ✔
+compacted order: root first, then its children             "root,tmp0" ✔
+everything live and heap full → OutOfMemoryError           threw OutOfMemoryError ✔
+
+=== 3. Generational: promotion + remembered set ===
+long-lived 'cache' promoted to old after 3 minor GCs       true ✔
+young generation emptied of garbage                        0 ✔
+write barrier added cache to the remembered set            true ✔
+minor GC scanned only remembered old objects, not all 1001 1 ✔
+'fresh' survived only because an OLD object references it  true ✔
+
+checks passed: 12, failed: 0  ✔ ALL OK

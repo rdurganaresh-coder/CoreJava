@@ -1,0 +1,16 @@
+listOf("a")       → List12 [a]   (fields e0/e1, no array)
+listOf(a,b,c,d)   → ListN [a, b, c, d]
+listOf(1, null)   → NullPointerException
+many.contains(null) → NullPointerException   many.add(x) → UnsupportedOperationException
+listCopyOf(many) == many → true   (zero-copy)
+Stream.toList()-style list with null → [x, null], contains(null)=true
+
+SetN table (length 2×4 = 8, linear probing): _ cherry apple _ _ banana date _ 
+SetN(a, a) → IllegalArgumentException
+iteration with SALT=2296550422 REVERSE=true → [banana, date, cherry, apple]
+iteration with another JVM's SALT     → [apple, cherry, date, banana]   ← same set, different order
+
+MapN get(two)=2  containsKey(four)=false  entries=[one=1, two=2, three=3]
+MapN(k,1,k,2) → IllegalArgumentException
+
+2,000 random sets/maps: SetN/MapN membership, lookups and contents match Set.of / Map.of ✔

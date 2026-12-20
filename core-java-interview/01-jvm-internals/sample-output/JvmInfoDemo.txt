@@ -1,0 +1,48 @@
+
+=== 1. Which JVM is this? ===
+java.version                                               "21.0.13.1"
+java.vm.name                                               "OpenJDK 64-Bit Server VM"
+Runtime.version().feature()                                21
+available processors                                       2
+GC in use                                                  [G1 Young Generation, G1 Concurrent GC, G1 Old Generation]
+
+=== 2. Memory areas (heap pools, metaspace, code cache) ===
+max heap (MB)                                              1536
+    CodeHeap 'non-nmethods'              type=Non-heap memory used=1,371 KB
+    Metaspace                            type=Non-heap memory used=852 KB
+    CodeHeap 'profiled nmethods'         type=Non-heap memory used=376 KB
+    Compressed Class Space               type=Non-heap memory used=83 KB
+    G1 Eden Space                        type=Heap memory used=1,024 KB
+    G1 Old Gen                           type=Heap memory used=1,074 KB
+    G1 Survivor Space                    type=Heap memory used=0 KB
+    CodeHeap 'non-profiled nmethods'     type=Non-heap memory used=103 KB
+
+=== 3. The class-file format: read our own .class header ===
+magic number                                               "CAFEBABE" ✔
+major version (65 = Java 21, 69 = 25, 71 = 27)             "65 (minor 0)"
+major version = 44 + feature release                       ✔
+
+=== 4. Each thread has its own stack: how deep can we recurse? ===
+frames before StackOverflowError (depends on -Xss)         10732
+StackOverflowError is an Error, not an Exception           ✔
+
+=== 5. Lazy class initialisation ===
+    reading Lazy.CONSTANT (inlined by javac)...
+Lazy.CONSTANT                                              42 ✔
+    reading Lazy.counter (a real static field)...
+    <clinit> of Lazy runs now
+Lazy.counter                                               0 ✔
+
+=== 6. JIT warm-up: the same work gets faster as it gets compiled ===
+    round 1:  15,503 µs (result 5398390)
+    round 2:  21,054 µs (result 5398390)
+    round 3:   2,050 µs (result 5398390)
+    round 4:   2,087 µs (result 5398390)
+    round 5:   2,049 µs (result 5398390)
+    (round 1 runs interpreted/C1; later rounds run C2-compiled code. Use JMH for real benchmarks.)
+
+=== 7. Where does an object live? Identity hash lives in the header, not the address ===
+System.identityHashCode(o)                                 "2cdf8d8a"
+default toString uses that hash                            "java.lang.Object@2cdf8d8a" ✔
+
+checks passed: 6, failed: 0  ✔ ALL OK

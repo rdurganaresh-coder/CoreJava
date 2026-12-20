@@ -1,0 +1,19 @@
+schedule(callable, 200ms) → getDelay ≈             199 ms
+result / elapsed                                   done / 201 ms
+
+===== fixed RATE vs fixed DELAY (task takes 150 ms, period/delay 100 ms) =====
+fixedRate start times (ms)                         [0, 151, 301, 452, 602, 752, 903]  ← back-to-back: runs never overlap, they just start late
+fixedDelay start times (ms)                        [1, 252, 502, 753]  ← every ~250 ms = 150 run + 100 delay
+
+===== An exception cancels ALL future runs of a periodic task =====
+runs after 500ms at 50ms period                    3  (stopped silently!)
+only visible via future.get()                      boom on run 3
+with try/catch inside the task: runs               10 ✔ keeps going
+
+===== cancel() and the queue =====
+removeOnCancel=false: queue size after cancelling 100 100  (cancelled tasks linger until their time)
+removeOnCancel=true:  queue size                   0 ✔
+
+===== CompletableFuture.delayedExecutor (Java 9) =====
+result / elapsed                                   delayed hello / 303 ms
+shutdown + awaitTermination                        true

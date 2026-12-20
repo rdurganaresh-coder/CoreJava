@@ -1,0 +1,6 @@
+book(10, 20) -> true
+book(15, 25) -> false
+book(20, 30) -> true
+book(5, 10) -> true
+book(8, 12) -> false
+bookings: {5=10, 10=20, 20=30}

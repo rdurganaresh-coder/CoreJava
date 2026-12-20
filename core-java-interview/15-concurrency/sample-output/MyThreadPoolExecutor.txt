@@ -1,0 +1,27 @@
+── Growth & rejection trace (core=2, max=4, queue=2, 8 blocking tasks): mine vs JDK ──
+  task 1 → mine pool=1 queue=0 rejected=0    jdk pool=1 queue=0 rejected=0    ✔
+  task 2 → mine pool=2 queue=0 rejected=0    jdk pool=2 queue=0 rejected=0    ✔
+  task 3 → mine pool=2 queue=1 rejected=0    jdk pool=2 queue=1 rejected=0    ✔
+  task 4 → mine pool=2 queue=2 rejected=0    jdk pool=2 queue=2 rejected=0    ✔
+  task 5 → mine pool=3 queue=2 rejected=0    jdk pool=3 queue=2 rejected=0    ✔
+  task 6 → mine pool=4 queue=2 rejected=0    jdk pool=4 queue=2 rejected=0    ✔
+  task 7 → mine pool=4 queue=2 rejected=1    jdk pool=4 queue=2 rejected=1    ✔
+  task 8 → mine pool=4 queue=2 rejected=2    jdk pool=4 queue=2 rejected=2    ✔
+── Throughput & correctness: 100,000 tasks summing 1..100000 ──
+  sum=5000050000 ✔, run by workers=14293 (the rest ran on the caller: CallerRuns back-pressure), largestPoolSize=8, terminated=true, 42 ms
+── submit()/Future via AbstractExecutorService, invokeAll ──
+  submit → 42, invokeAll → [a, b, c] ✔
+── keepAlive: non-core workers time out, core stay; allowCoreThreadTimeOut ──
+  poolSize with 4 busy tasks = 4, after keepAlive = 1, with allowCoreThreadTimeOut = 0 ✔
+── A task that throws kills its worker; the pool replaces it ──
+Exception in thread "pool-4-thread-1" java.lang.RuntimeException: boom (expected, printed by the uncaught handler)
+	at com.javaprep.concurrency.custom.MyThreadPoolExecutor.lambda$main$11(MyThreadPoolExecutor.java:286)
+	at com.javaprep.concurrency.custom.MyThreadPoolExecutor.runWorker(MyThreadPoolExecutor.java:128)
+	at com.javaprep.concurrency.custom.MyThreadPoolExecutor$Worker.run(MyThreadPoolExecutor.java:65)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+  poolSize after a crashing task = 2 ✔, still works: yes
+── shutdownNow interrupts running tasks and returns queued ones ──
+  returned 4 queued tasks, interrupted 2 running ones, terminated=true ✔
+  execute after shutdown → RejectedExecutionException ✔
+── Hooks ──
+  before,run,after,terminated ✔

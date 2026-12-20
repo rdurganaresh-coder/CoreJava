@@ -1,0 +1,23 @@
+
+=== MyStream: lazy, vertical, short-circuiting ===
+nothing ran yet                                            [] ✔
+findFirst()                                                1 ✔
+only the first element was pulled                          [filter 1, map 1] ✔
+filter/map/toList                                          [1, 9, 25] ✔
+infinite iterate + limit                                   [1, 2, 4, 8, 16, 32] ✔
+takeWhile on infinite stream                               [1, 2, 3, 4] ✔
+flatMap                                                    [1, 2, 3] ✔
+distinct keeps first occurrence                            [b, a, c] ✔
+sorted (stateful barrier)                                  [1, 3, 5, 9] ✔
+sorted then limit                                          [9, 5] ✔
+reduce                                                     10 ✔
+count                                                      3 ✔
+anyMatch stops the infinite source at the first hit        "true pulled=[1, 2, 3, 4]" ✔
+sorted() must pull ALL elements before limit(1)            4 ✔
+terminal op twice                                          threw IllegalStateException ✔
+two pipelines from one stage                               threw IllegalStateException ✔
+
+=== Same answers as java.util.stream ===
+distinct/sorted/map length/limit                           [5, 5, 7] ✔
+
+checks passed: 17, failed: 0  ✔ ALL OK

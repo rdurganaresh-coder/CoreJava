@@ -1,0 +1,23 @@
+── MyReentrantLock ──
+  non-fair  8 threads: counter=1600000 expected=1600000 ✔  (109 ms)
+  fair      8 threads: counter=160000 expected=160000 ✔  (1819 ms)
+  reentrant: holdCount after lock() x2 = 2 ✔
+  tryLock(100ms) while held elsewhere = false after 100 ms ✔
+  lockInterruptibly() with interrupt flag → InterruptedException ✔
+  unlock() when not owner → IllegalMonitorStateException ✔
+  cancellation storm: 159991 acquisitions, 9 timed out (cancelled nodes), counter consistent ✔, queue empty ✔
+── MyCondition via MyBoundedQueue (capacity 4, 4 producers, 4 consumers) ──
+  sum of 1..100000 = 5000050000 ✔
+  awaitNanos(50ms) timed out, remaining=-216939 ✔, lock re-acquired ✔
+  signal() without the lock → IllegalMonitorStateException ✔
+── MySemaphore (3 permits, 20 threads) ──
+  non-fair  max concurrently inside=3 ✔, permits restored=3 ✔
+  fair      max concurrently inside=2 ✔, permits restored=3 ✔
+  tryAcquire(100ms) on 0 permits = false ✔
+── MyCountDownLatch (10 waiters, count 5) ──
+  before countdowns: released=0 ✔, await(50ms) on main = false
+  after 5 countDown(): all 10 waiters released (cascading shared wake-ups) ✔
+── MyReadWriteLock ──
+  readers overlapped (max 3 at once) ✔, writer exclusivity violations=0 ✔
+  downgrade write → read: writeLocked=false, readers=1 ✔
+  another thread's tryWriteLock(100ms) while a reader holds = false ✔

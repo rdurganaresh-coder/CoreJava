@@ -1,0 +1,31 @@
+===== Vector =====
+addElement x3, capacity()          [A, B, C] cap=3
+add(D) -> capacity()               [A, B, C, D] cap=5
+insertElementAt(X,1)               [A, X, B, C, D]
+elementAt(1)                       X
+setElementAt(Y,1)                  [A, Y, B, C, D]
+firstElement / lastElement         A / D
+removeElement(Y)                   [A, B, C, D]
+removeElementAt(0)                 [B, C, D]
+indexOf(D, 0)                      2
+elements() Enumeration             BCD
+setSize(5) pads nulls              [B, C, D, null, null]
+copyInto(array)                    [B, C, D, null, null]
+removeAllElements()                []
+default growth 10 -> ?             cap=20 (doubles)
+
+===== Stack =====
+push(10) returns                   10
+stack (bottom->top)                [10, 20, 30]
+peek()                             30
+search(10) 1-based from top        3
+search(99)                         -1
+pop()                              30 -> [10, 20]
+empty()                            false
+pop() on empty                     EmptyStackException
+
+===== Preferred: ArrayDeque as stack =====
+push x3 (top first)                [30, 20, 10]
+pop()                              30
+peek()                             20
+pop on empty?                      use pollFirst() -> null instead of exception

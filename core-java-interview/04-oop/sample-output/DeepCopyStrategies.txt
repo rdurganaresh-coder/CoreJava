@@ -1,0 +1,13 @@
+
+=== Which strategies share nested objects? ===
+assignment (same object)                                   "address shared=true, phones shared=true" ✔
+shallow clone()                                            "address shared=true, phones shared=true" ✔
+deep clone()                                               "address shared=false, phones shared=false" ✔
+copy constructor (preferred)                               "address shared=false, phones shared=false" ✔
+serialization round trip                                   "address shared=false, phones shared=false" ✔
+
+=== Cost: serialization is far slower ===
+2,000 copies: copy constructor vs serialization (µs)       "940 vs 124773"
+serialization copy is slower                               ✔
+
+checks passed: 6, failed: 0  ✔ ALL OK

@@ -1,0 +1,2 @@
+800,000 concurrent transfers in 65 ms (90,997 rejected for insufficient funds)
+total conserved: 10000 ✔, no negative balance ✔, auditor snapshots that saw a wrong total: 0 ✔

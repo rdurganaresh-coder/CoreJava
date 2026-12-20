@@ -1,0 +1,5 @@
+ArrayStack pop order:        10 9 8 7 6 5 4 3 2 1 
+QueueUsingTwoStacks (FIFO):  1 2 3 4 
+StackUsingOneQueue pop:      c b a
+CircularQueue enQueue x4:    true true true false
+rear=3 isFull=true deQueue=true enQueue(4)=true front=2 rear=4

@@ -1,0 +1,6 @@
+add(apple)        true
+add(apple) again  false   ← duplicate rejected by put() returning old value
+set               [null, Aa, BB, apple]
+contains(BB)      true
+remove(null)      true
+50,000 random ops match java.util.HashSet ✔ (size=2508)

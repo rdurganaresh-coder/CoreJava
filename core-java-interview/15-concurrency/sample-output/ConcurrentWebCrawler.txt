@@ -1,0 +1,5 @@
+   max concurrent fetches observed: 64 (limit 64)
+   max concurrent fetches observed: 25 (limit 64)
+concurrent crawl of 400-page site: 392 pages in 526 ms (sequential would need ≈ 19600 ms at 50 ms/page)
+60-page site: sequential 57 pages in 2865 ms; concurrent finds the SAME set: ✔
+no external host crawled: ✔

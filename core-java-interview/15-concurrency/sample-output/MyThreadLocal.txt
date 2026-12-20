@@ -1,0 +1,12 @@
+  T1: user=user-1 counter=5
+  T2: user=user-2 counter=10
+  T3: user=user-3 counter=15
+── Open addressing + golden-ratio hashing ──
+  table (32 slots, E=entry): ...E..E...E..EE..E...E..E...E..E   values all correct: ✔
+── Weak keys: drop references to 5 ThreadLocals and GC ──
+  after GC: ...x..E...x..Ex..E...x..E...x..E  (x = stale: key collected, VALUE STILL HELD → the leak)
+  after set() (cleanSomeSlots runs): ...x..E...x..Ex..E..E...E...x..E  expunged=1 ✔
+  → only the scanned slots are cleaned; stale values linger until probed: ALWAYS call remove()
+── Growth: 100 ThreadLocals in one thread ──
+  table grew to 256 slots (resize at 2/3), all 100 values correct ✔
+  remove() → get() returns null ✔

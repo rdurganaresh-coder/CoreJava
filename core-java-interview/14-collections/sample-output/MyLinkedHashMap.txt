@@ -1,0 +1,14 @@
+── insertion order ──
+put b,a,c,a(again) → [b, a, c]   (re-put keeps position)
+── Java 21 SequencedMap ──
+putFirst(z), putLast(b) → [z, a, c, b]
+firstEntry=z=0 lastEntry=b=22 reversed=[b, c, a, z]
+pollFirstEntry=z=0 → [a, c, b]
+── access order + LRU (capacity 3) ──
+put 1,2,3 · get(1) · put 4 → [3, 1, 4]   (2 was least-recently-used → evicted)
+get() while iterating an access-ordered map → ConcurrentModificationException ✔
+── order survives treeification ──
+   [ 42] TREE (20 nodes, height 6, root C13)
+iteration order (insertion) = [C20, C19, C18, C17, C16, C15, C14, C13, C12, C11, C10, C9, C8, C7, C6, C5, C4, C3, C2, C1]
+150,000 random ops (accessOrder=false, LRU cap 400, putFirst/putLast/pollFirstEntry) match java.util.LinkedHashMap ✔ (treeify=1, untreeify=2)
+150,000 random ops (accessOrder=true, LRU cap 400, putFirst/putLast/pollFirstEntry) match java.util.LinkedHashMap ✔ (treeify=1, untreeify=1)

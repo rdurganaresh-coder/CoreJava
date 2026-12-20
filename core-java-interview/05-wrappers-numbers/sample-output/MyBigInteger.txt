@@ -1,0 +1,11 @@
+
+=== MyBigInteger vs java.math.BigInteger ===
+50! matches                                                "30414093201713378043612608166064768844377641568960512000000000000" ✔
+add with carry across base-10^9 limbs                      "1000000000000000000" ✔
+subtract to negative                                       "-999999999905" ✔
+x - x = 0                                                  0 ✔
+negative × negative                                        "144" ✔
+compareTo                                                  true ✔
+immutable: original unchanged after add                    "8 / 7" ✔
+
+checks passed: 7, failed: 0  ✔ ALL OK

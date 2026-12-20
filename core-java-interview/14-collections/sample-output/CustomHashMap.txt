@@ -1,0 +1,68 @@
+════════ 1. TREEIFICATION: 12 keys with the same hashCode, default table 16 ════════
+put(C1)
+put(C2)
+put(C3)
+put(C4)
+put(C5)
+put(C6)
+put(C7)
+put(C8)
+put(C9)
+   [treeifyBin] bin 10 has 9 nodes but table is only 16 (< 64) → RESIZE instead of treeify
+   [resize]     16 → 32 buckets (8 entries committed so far, new threshold=24)
+put(C10)
+   [treeifyBin] bin 10 has 10 nodes but table is only 32 (< 64) → RESIZE instead of treeify
+   [resize]     32 → 64 buckets (9 entries committed so far, new threshold=48)
+put(C11)
+   [treeify]    bin 42: linked list of 11 nodes → red-black tree (height 4, table 64)
+put(C12)
+   [ 42] TREE (12 nodes, height 4, root C8)
+Tree bin picture (rotate head left, * = red):
+                   C12
+                           C11*
+           C10
+                   C9
+   C8
+                           C7
+                   C6
+                           C5
+           C4*
+                           C3
+                   C2
+                           C1
+get(C7) = 7   (a NEW instance → found via hash + compareTo)
+
+════════ 2. UNTREEIFY after removals (tree shrinks to <= 6) ════════
+remove(C1)
+remove(C2)
+remove(C3)
+remove(C4)
+remove(C5)
+remove(C6)
+   [untreeify]  bin 42 shrank to 6 nodes after remove → back to a linked list
+   [ 42] LIST (6): C7 → C8 → C9 → C10 → C11 → C12
+
+════════ 3. UNTREEIFY during resize: a 12-node tree split 6 / 6 ════════
+before resize:
+   [  5] TREE (12 nodes, height 4, root H1)
+adding 37 ordinary Integer keys (bins 10..46) to exceed threshold 48 …
+   [resize]     64 → 128 buckets (49 entries committed so far, new threshold=96)
+   [untreeify]  resize split put only 6 nodes in bin 5 (<= 6) → back to a linked list
+   [untreeify]  resize split put only 6 nodes in bin 69 (<= 6) → back to a linked list
+bins 5 and 69 after the resize:
+   [  5] LIST (6): H0 → H2 → H4 → H6 → H8 → H10
+   [ 69] LIST (6): H1 → H3 → H5 → H7 → H9 → H11
+
+════════ 4. Non-Comparable colliding keys → tieBreakOrder + two-sided search ════════
+   [  7] TREE (20 nodes, height 5, root N5)
+get(new NoCompare(13)) = v13   (equal but different instance — still found)
+
+════════ 5. Java 8/9/19 API ════════
+newHashMap(100) → capacity 256 (ceil(100/0.75)=134 → next power of two)
+merge/computeIfAbsent/compute/computeIfPresent → {a=11, b=200, c=3}
+computeIfAbsent modifying the map → ConcurrentModificationException (Java 9+ behaviour) ✔
+put during iteration → fail-fast ConcurrentModificationException ✔
+
+════════ 6. Differential test vs java.util.HashMap (with forced collisions) ════════
+200,000 random ops match java.util.HashMap ✔  (size=2784, capacity=4096)
+   treeifications=3, untreeifications=5, resizes=8, resize-instead-of-treeify=0, all tree bins RB-valid ✔

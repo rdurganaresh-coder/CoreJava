@@ -1,0 +1,35 @@
+===== Comparable (natural order) =====
+Collections.sort(list) by marks    [Bala(70,22), Ravi(85,21), Kiran(85,19), Anu(92,20)]
+
+===== Comparator =====
+comparing(name)                    [Anu(92,20), Bala(70,22), Kiran(85,19), Ravi(85,21)]
+comparingInt(marks).reversed()     [Anu(92,20), Kiran(85,19), Ravi(85,21), Bala(70,22)]
+marks desc, thenComparing(name)    [Anu(92,20), Kiran(85,19), Ravi(85,21), Bala(70,22)]
+marks asc, thenComparingInt(age)   [Bala(70,22), Kiran(85,19), Ravi(85,21), Anu(92,20)]
+comparing(name, by length)         [Anu(92,20), Bala(70,22), Ravi(85,21), Kiran(85,19)]
+naturalOrder()                     [Bala(70,22), Ravi(85,21), Kiran(85,19), Anu(92,20)]
+reverseOrder()                     [Anu(92,20), Ravi(85,21), Kiran(85,19), Bala(70,22)]
+lambda age desc                    [Bala(70,22), Ravi(85,21), Anu(92,20), Kiran(85,19)]
+anonymous class by name            [Anu(92,20), Bala(70,22), Kiran(85,19), Ravi(85,21)]
+
+===== Null handling =====
+nullsFirst(naturalOrder)           [null, null, a, b, c]
+nullsLast(reverseOrder)            [c, b, a, null, null]
+
+===== Strings =====
+natural (uppercase first)          [Apple, apple, banana, cherry]
+CASE_INSENSITIVE_ORDER             [Apple, apple, banana, cherry]
+length, then reverse alpha         [apple, Apple, cherry, banana]
+
+===== Overflow bug: a - b =====
+buggy(MIN_VALUE, 1) (should be <0) 2147483647
+Integer.compare(MIN_VALUE, 1)      -1
+
+===== Consistency with equals =====
+x.equals(y) / compareTo            false / 0
+HashSet size                       2
+TreeSet size                       1
+
+===== Map.Entry comparators =====
+comparingByValue()                 [b=1, c=2, a=3]
+comparingByKey(reverse)            [c=2, b=1, a=3]

@@ -1,0 +1,40 @@
+
+=== 1. Enum basics ===
+name() / ordinal()                                         "EARTH/1" ✔
+compareTo uses ordinal                                     -2 ✔
+valueOf("EARTH") == EARTH                                  true ✔
+valueOf("PLUTO")                                           threw IllegalArgumentException ✔
+valueOf(null)                                              threw NullPointerException ✔
+values() returns a NEW array each time                     true ✔
+Earth gravity ≈ 9.8                                        9.8 ✔
+Planet's superclass                                        "Enum" ✔
+
+=== 2. Constant-specific bodies are anonymous subclasses ===
+PLUS.apply(2, 3)                                           5 ✔
+fromSymbol("*")                                            20 ✔
+fromSymbol("%")                                            Optional.empty ✔
+PLUS.getClass() == Operation.class?                        false ✔
+PLUS.getDeclaringClass() == Operation.class                true ✔
+toString overridden, name() is not                         "- vs MINUS" ✔
+
+=== 3. Strategy enum ===
+MONDAY 540 min @ 2                                         1140 ✔
+SUNDAY 100 min @ 2                                         300 ✔
+
+=== 4. EnumSet (bit vector) and EnumMap (ordinal-indexed array) ===
+EnumSet.of(BOLD, UNDERLINE)                                "[BOLD, UNDERLINE]" ✔
+complementOf                                               "[ITALIC, STRIKETHROUGH]" ✔
+range(ITALIC, STRIKETHROUGH)                               3 ✔
+implementation class for ≤ 64 constants                    "RegularEnumSet" ✔
+EnumMap iterates in declaration order                      "[MERCURY, JUPITER]" ✔
+EnumMap rejects null keys                                  threw NullPointerException ✔
+
+=== 5. Switch on enum ===
+exhaustive switch expression                               "gas giant" ✔
+
+=== 6. Singleton guarantees ===
+Registry.INSTANCE.hit() twice                              3 ✔
+serialization keeps identity                               true ✔
+reflection can't create enum instances                     threw IllegalArgumentException ✔
+
+checks passed: 26, failed: 0  ✔ ALL OK

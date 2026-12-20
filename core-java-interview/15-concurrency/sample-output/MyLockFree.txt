@@ -1,0 +1,6 @@
+── Treiber stack: 4 pushers + 4 poppers ──
+  popped 800000 of 800000, sum exact ✔, CAS failures (retries) 70144
+── Michael-Scott queue: 4 producers + 4 consumers, FIFO per producer ──
+  consumed 800000 of 800000 ✔, per-producer FIFO violations 0 ✔, tail-helping CASes 21186
+── MyLongAdder vs AtomicLong vs LongAdder (8 threads × 2M increments) ──
+  MyLongAdder sum=16000000 ✔ (4 cells, 1 resizes) 142 ms | AtomicLong 333 ms | JDK LongAdder 94 ms

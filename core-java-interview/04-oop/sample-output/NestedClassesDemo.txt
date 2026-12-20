@@ -1,0 +1,26 @@
+
+=== 1. Static nested vs inner ===
+static nested: new Outer.StaticNested()                    1 ✔
+parameter, this.x, Outer.this.x                            "30,20,10" ✔
+static member in inner class                               "inner static (JDK 16+)" ✔
+
+=== 2. The hidden reference to the outer instance ===
+synthetic fields in Inner                                  [this$0] ✔
+synthetic fields in StaticNested                           [] ✔
+
+=== 3. Nestmates (JDK 11): private access without bridge methods ===
+Inner.getNestHost()                                        "NestedClassesDemo" ✔
+any synthetic access$NNN methods?                          false ✔
+
+=== 4. Local and anonymous classes, capture ===
+local class captures prefix                                [> a, > b] ✔
+this in a lambda vs an anonymous class                     "NestedClassesDemo / anonymous" ✔
+mutating via an AtomicInteger holder                       6 ✔
+anonymous class is not static nested                       ✔
+
+=== 5. Lambdas are not inner classes ===
+lambda class is hidden (JDK 15+)                           true ✔
+anonymous class is not hidden                              false ✔
+two textually separate lambdas are different classes       false ✔
+
+checks passed: 14, failed: 0  ✔ ALL OK

@@ -1,0 +1,23 @@
+── LazyConstant ──
+created: .unset   (nothing computed yet, calls=0)
+get(): loaded-config, get(): loaded-config   calls=1
+computing function returned null → NullPointerException ✔ (JDK 26+ rule)
+first get() threw 'db down' → constant stays .unset
+second get() → ok   (retried)
+re-entrant initialisation → IllegalStateException ✔
+
+── List.ofLazy ──
+created, size=5, state=[.unset, .unset, .unset, .unset, .unset], calls=0
+after get(3), get(3), get(1): state=[.unset, worker-1, .unset, worker-3, .unset], calls=2
+set(0, x) → UnsupportedOperationException (unmodifiable) ✔
+
+── Map.ofLazy ──
+containsKey(admin)=true (no computation), get(missing)=null, calls=0
+get(billing)=BILLING → state {orders=.unset, billing=BILLING, admin=.unset}
+
+── Set.ofLazy (JDK 27) ──
+contains(bob)=false contains(bob)=false contains(zed)=false  predicate calls=1
+size()=2 (forces the rest)  predicate calls=3  ← at most once per candidate
+
+── At-most-once under contention: 16 threads × all indexes ──
+computations=1000 (expected 1000) ✔, every thread saw the same instance per index ✔

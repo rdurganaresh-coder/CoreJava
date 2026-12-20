@@ -1,0 +1,19 @@
+
+=== Generic stack ===
+pushAll(Integers) + popAll(into Objects)                   [4.5, 3, 2, 1] ✔
+pop on empty                                               threw NoSuchElementException ✔
+
+=== Type-safe heterogeneous container ===
+get(String.class)                                          "Java" ✔
+get(Integer.class) (no cast needed)                        -889275714 ✔
+get(Class.class)                                           "Favorites" ✔
+type.cast() rejects a lie at put time                      threw ClassCastException ✔
+
+=== Self-typed builder ===
+chaining keeps the subclass type                           "[ham, cheese] sauceInside=true" ✔
+
+=== Generic singleton factory ===
+same instance for every T                                  true ✔
+works for both                                             "x1" ✔
+
+checks passed: 9, failed: 0  ✔ ALL OK

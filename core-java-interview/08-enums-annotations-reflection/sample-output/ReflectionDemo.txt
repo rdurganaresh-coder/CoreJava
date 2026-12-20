@@ -1,0 +1,37 @@
+
+=== 1. Annotations at run time ===
+@Audited on BaseService                                    "payments" ✔
+@Inherited makes it visible on the subclass                true ✔
+...but it's not DECLARED there                             null ✔
+RetentionPolicy.CLASS is invisible to reflection           null ✔
+@Repeatable: getAnnotationsByType                          [admin, auditor] ✔
+...stored inside the container annotation                  2 ✔
+an annotation instance is a dynamic proxy                  ✔
+
+=== 2. Inspecting a class ===
+getSimpleName / getSuperclass                              "PaymentService extends BaseService" ✔
+getDeclaredMethods() — only this class                     [pay] ✔
+getMethods() — public incl. inherited (approve, fail, toString...) ✔
+record components of Point                                 [x, y] ✔
+Point.isRecord()                                           true ✔
+modifiers of BaseService.created                           "private static" ✔
+
+=== 3. Creating, reading private state, invoking ===
+invoke pay("anu", 5)                                       "anu:5" ✔
+read private field                                         "s3cr3t" ✔
+write private field                                        "changed" ✔
+call private method                                        "hidden-7" ✔
+InvocationTargetException wraps the real exception         "boom" ✔
+setAccessible on java.lang.String internals (module not opened) threw InaccessibleObjectException ✔
+
+=== 4. Method handles ===
+invokeExact("a", "b")                                      "ab" ✔
+private method via privateLookupIn                         "hidden-3" ✔
+bindTo (partial application)                               "Hello, World" ✔
+
+=== 5. Dynamic proxy ===
+proxy.greet("Ravi")                                        "Hi Ravi" ✔
+handler ran around the call                                "before greet;after;" ✔
+proxy class name                                           ✔
+
+checks passed: 25, failed: 0  ✔ ALL OK

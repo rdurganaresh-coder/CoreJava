@@ -1,0 +1,6 @@
+LinkedHashMap LRU: {1=one, 3=three}
+get(1) = 1  [MRU 1=1 2=2 LRU]
+get(2) = -1  [MRU 3=3 1=1 LRU]
+get(1) = -1
+get(3) = 3
+get(4) = 4  [MRU 4=4 3=3 LRU]

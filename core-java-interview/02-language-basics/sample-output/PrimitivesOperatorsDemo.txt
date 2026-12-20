@@ -1,0 +1,86 @@
+
+=== 1. Ranges and literals ===
+Byte.MIN/MAX                                               "-128..127" ✔
+Character.MAX_VALUE as int                                 65535 ✔
+octal 010                                                  8 ✔
+binary 0b1010 + hex 0x1F                                   41 ✔
+underscores 1_000_000                                      1000000 ✔
+Double.MIN_VALUE is the smallest POSITIVE double           true ✔
+
+=== 2. Pass-by-value (of references) ===
+mutation visible, reassignment not                         "hi!" ✔
+
+=== 3. Conversions ===
+(float) 16_777_217 loses precision                         1.6777216E7 ✔
+(byte) 200                                                 -56 ✔
+(int) 3.99                                                 3 ✔
+(int) -3.99 truncates toward zero                          -3 ✔
+(int) Double.NaN                                           0 ✔
+(int) 1e20 saturates                                       2147483647 ✔
+byte b=10; b += 300 (compound assignment casts)            54 ✔
+char c = 'A' + 1 (constant expression)                     B ✔
+'a' + 'b' is int                                           195 ✔
+"" + 'a' + 'b'                                             "ab" ✔
+1 + 2 + "3" + 4 + 5                                        "3345" ✔
+
+=== 4. Overflow and integer arithmetic ===
+Integer.MAX_VALUE + 1                                      -2147483648 ✔
+Math.addExact overflow                                     threw ArithmeticException ✔
+Math.abs(Integer.MIN_VALUE)                                -2147483648 ✔
+-7 / 2                                                     -3 ✔
+-7 % 2 (sign of dividend)                                  -1 ✔
+Math.floorDiv(-7, 2)                                       -4 ✔
+Math.floorMod(-7, 2)                                       1 ✔
+1 / 0                                                      threw ArithmeticException ✔
+1.0 / 0                                                    Infinity ✔
+0.0 / 0 is NaN                                             ✔
+24*60*60*1000*1000 (int overflow)                          500654080 ✔
+24L*60*60*1000*1000                                        86400000000 ✔
+(lo + hi) / 2 overflows                                    -97483648 ✔
+(lo + hi) >>> 1 is correct                                 2050000000 ✔
+
+=== 5. Floating point ===
+0.1 + 0.2                                                  0.30000000000000004 ✔
+0.1 + 0.2 == 0.3                                           false ✔
+BigDecimal("0.1") + ("0.2")                                0.3 ✔
+new BigDecimal(0.1) is NOT 0.1                             ✔
+NaN == NaN                                                 false ✔
+Double.valueOf(NaN).equals(NaN)                            true ✔
+0.0 == -0.0                                                true ✔
+Double.valueOf(0.0).equals(-0.0)                           false ✔
+Math.round(-2.5)                                           -2 ✔
+Math.round(2.5)                                            3 ✔
+Math.rint(2.5) (half-even)                                 2.0 ✔
+0.1f == 0.1                                                false ✔
+
+=== 6. Evaluation order ===
+i = 1; i = i++ + ++i                                       4 ✔
+j = 5; j = j++                                             5 ✔
+arr[k] = k = 1 (index evaluated first)                     [1, 0] ✔
+10 >> 1 + 1 (+ binds tighter)                              2 ✔
+
+=== 7. Bitwise and shifts ===
+5 & 3, 5 | 3, 5 ^ 3, ~5                                    "1,7,6,-6" ✔
+-16 >> 2                                                   -4 ✔
+-16 >>> 2                                                  1073741820 ✔
+1 << 33 (distance masked to 33 & 31)                       2 ✔
+1L << 33                                                   8589934592 ✔
+power of two test: n & (n - 1)                             true ✔
+12 & -12 isolates lowest set bit                           4 ✔
+XOR finds the unique element                               2 ✔
+Integer.bitCount(255)                                      8 ✔
+
+=== 8. Short-circuit ===
+str != null && str.length() > 0                            false ✔
+str != null & str.length() > 0 (no short-circuit)          threw NullPointerException ✔
+
+=== 9. var ===
+var list type                                              "ArrayList" ✔
+int var = 5 compiles                                       5 ✔
+
+=== 10. Arrays ===
+covariant arrays: Object[] o = new String[2]; o[0] = 1     threw ArrayStoreException ✔
+int a3[], a4 → a4 is an int                                7 ✔
+jagged row lengths                                         "1,2,null" ✔
+
+checks passed: 64, failed: 0  ✔ ALL OK

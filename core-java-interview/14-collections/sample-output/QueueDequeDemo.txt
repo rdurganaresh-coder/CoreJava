@@ -1,0 +1,51 @@
+===== Queue (ArrayDeque) - FIFO =====
+offer A,B / add C                    [A, B, C]
+peek()                               A
+element()                            A
+poll()                               A -> [B, C]
+remove()                             B -> [C]
+poll() on empty                      null
+peek() on empty                      null
+element() on empty                   NoSuchElementException
+
+===== Deque (ArrayDeque) - both ends =====
+after offers/adds                    [0, 1, 2, 3, 4]
+peekFirst / peekLast                 0 / 4
+getFirst / getLast                   0 / 4
+pollFirst()                          0 -> [1, 2, 3, 4]
+pollLast()                           4 -> [1, 2, 3]
+removeFirst()                        1 -> [2, 3]
+removeLast()                         3 -> [2]
+removeFirstOccurrence(2)             [5, 2, 6, 2]
+removeLastOccurrence(2)              [5, 2, 6]
+descendingIterator()                 6 2 5 
+add(null)                            NullPointerException (no nulls)
+
+===== Deque as Stack =====
+push x,y,z                           [z, y, x]
+peek()                               z
+pop()                                z -> [y, x]
+
+===== PriorityQueue - min-heap =====
+toString (heap array!)               [5, 10, 30, 40, 20]
+peek() = minimum                     5
+contains(30)                         true
+remove(30) (O(n))                    true -> [5, 10, 20, 40]
+poll() repeatedly (sorted)           5 10 20 40 
+
+===== PriorityQueue - max-heap =====
+peek() = maximum                     40
+poll()                               40 -> next 30
+
+===== PriorityQueue - custom objects =====
+poll()                               Task[name=bugfix, priority=1]
+poll()                               Task[name=deploy, priority=1]
+poll()                               Task[name=email, priority=3]
+poll()                               Task[name=lunch, priority=5]
+
+===== Heapify from collection: O(n) =====
+new PriorityQueue<>(list).peek()     1
+comparator()                         null
+
+===== BFS on grid with ArrayDeque =====
+shortest path (0,0)->(2,2)           4 steps

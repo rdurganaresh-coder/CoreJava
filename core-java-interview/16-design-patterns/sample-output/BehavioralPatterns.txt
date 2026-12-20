@@ -1,0 +1,44 @@
+
+=== Strategy ===
+class-based strategy                                       800.0 ✔
+lambda strategies from a map                               "150.0,200.0" ✔
+
+=== Observer ===
+notifications (first subscriber removed after one event)   [high 120.0, log 120.0, log 130.0] ✔
+
+=== Command with undo ===
+after type, type, delete(5)                                "Hello, " ✔
+undo delete                                                "Hello, World" ✔
+undo both types                                            "" ✔
+
+=== Template method ===
+rows imported (blank and #comment skipped)                 2 ✔
+steps ran in the fixed order                               [save a, save b, imported 2] ✔
+
+=== Iterator ===
+custom Iterable in a for-each                              [0, 3, 6, 9] ✔
+
+=== State ===
+CREATED → pay → ship → deliver                             DELIVERED ✔
+cancel after pay → REFUNDED                                REFUNDED ✔
+illegal transition: ship a CREATED order                   threw IllegalStateException ✔
+
+=== Chain of responsibility ===
+anonymous                                                  "401 Unauthorized" ✔
+non-root on /admin                                         "403 Forbidden" ✔
+too large                                                  "413 Payload Too Large" ✔
+passes all handlers                                        "200 OK" ✔
+
+=== Visitor vs pattern matching (same result, less code) ===
+visitor total == pattern-switch total                      true ✔
+
+=== Mediator ===
+ravi's inbox                                               [anu: standup in 5] ✔
+sender gets nothing                                        [] ✔
+
+=== Memento ===
+before restore                                             "L4/300" ✔
+after restoring the checkpoint                             "L2/100" ✔
+bonus: Function composition is a pipeline of commands      10 ✔
+
+checks passed: 22, failed: 0  ✔ ALL OK

@@ -1,0 +1,7 @@
+2 threads × 200,000 lock/unlock around counter++ (threads = cores, so spinning is reasonable)
+  TASLock                  counter=400,000 ✔ mutual exclusion holds    12 ms
+  TTASLock (+backoff)      counter=400,000 ✔ mutual exclusion holds    18 ms
+  TicketLock (FIFO)        counter=400,000 ✔ mutual exclusion holds    40 ms
+  CLHLock (queue)          counter=400,000 ✔ mutual exclusion holds    36 ms
+  MCSLock (queue)          counter=400,000 ✔ mutual exclusion holds   124 ms
+  ReentrantLock (parks)    counter=400,000 ✔ mutual exclusion holds    11 ms

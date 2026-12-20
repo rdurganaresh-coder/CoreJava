@@ -1,0 +1,6 @@
+offer x4 on capacity 3: true true true false
+offer(5, 100ms) when full: false
+take x3: 1 2 3
+poll(100ms) when empty: null
+producer/consumer: sum=5000100000 expected=5000100000 ✔ remaining=0
+monitor queue take: a b ✔

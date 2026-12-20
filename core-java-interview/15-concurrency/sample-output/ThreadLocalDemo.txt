@@ -1,0 +1,19 @@
+===== One value per thread =====
+each thread incremented its OWN counter              {T1=10, T2=20, T3=30}
+main thread's counter (withInitial)                  0
+
+===== Data bleed in a thread pool (no remove()) =====
+request 2 (anonymous) sees USER =                    alice  ← leaked from request 1 ✘
+with try/finally remove(): next request sees         null ✔
+
+===== SimpleDateFormat is not thread-safe =====
+shared instance, 4 threads × 20k formats → wrong     303
+ThreadLocal<SimpleDateFormat> → wrong                0 ✔
+
+===== InheritableThreadLocal =====
+new child thread sees TRACE                          trace-42 ✔ (copied at creation)
+pooled worker sees TRACE                             trace-42  ← stale: inherited when the worker was created
+virtual thread with inheritance disabled             null
+
+===== Internals: hash increment 0x61c88647 =====
+slots of 16 consecutive ThreadLocals in a 16-slot table 0 7 14 5 12 3 10 1 8 15 6 13 4 11 2 9 ← all distinct (Fibonacci hashing)

@@ -1,0 +1,12 @@
+
+=== Mini AOP with dynamic proxies ===
+@Timed price("abcd")                                       40 ✔
+timing advice ran                                          [timed price ok] ✔
+@Retry(times=3) succeeds on attempt 3                      42 ✔
+two retries recorded                                       [retry flakyStock after: timeout #1, retry flakyStock after: timeout #2] ✔
+retries exhausted → real exception, unwrapped              threw IllegalStateException ✔
+@Cached: target called once per distinct argument          2 ✔
+cache hit event                                            [cache hit expensive[9]] ✔
+self-invocation: report() calls this.price() → NO timing advice [] ✔
+
+checks passed: 8, failed: 0  ✔ ALL OK

@@ -1,0 +1,34 @@
+===== BlockingQueue method matrix (capacity 1) =====
+offer(a) / offer(b) when full                        true / false
+add(b) when full                                     IllegalStateException
+offer(b, 100ms) when full                            false
+peek / poll / poll on empty                          a / a / null
+remove() on empty                                    NoSuchElementException
+poll(100ms) on empty                                 null
+put(null)                                            NullPointerException (null = 'empty' signal)
+
+===== Producer/consumer with poison pills (2 producers, 3 consumers) =====
+sum 1..10000 consumed by 3 consumers                 50005000 ✔
+
+===== SynchronousQueue: zero capacity hand-off =====
+offer() with no waiting consumer                     false, size always 0
+consumer took                                        handed-off
+put() blocked until taken (ms)                       1
+
+===== LinkedTransferQueue.transfer() waits for a consumer =====
+tryTransfer with no consumer                         false  hasWaitingConsumer=false
+transfer() returned after consumer took it (ms)      200
+
+===== DelayQueue =====
+poll() immediately (nothing expired)                 null
+take() order                                         in 100ms @100ms  in 200ms @199ms  in 300ms @299ms  
+
+===== ConcurrentHashMap: atomic ops vs check-then-act =====
+expected total 200000: get+put / merge / LongAdder   198041 / 200000 / 200000
+
+===== CopyOnWriteArrayList snapshot iteration =====
+iterated 2 elements while adding; list now           [L1, L2, L1', L2']
+
+===== synchronizedList: iteration must hold the lock =====
+iterating WITHOUT synchronized(list)                 ConcurrentModificationException ✘
+iterating inside synchronized(list)                  safe ✔

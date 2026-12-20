@@ -1,0 +1,31 @@
+
+=== Adapter ===
+client calls our interface; adapter speaks legacy XML      true ✔
+
+=== Decorator ===
+Masked(Upper(Trimmed(Plain)))                              "CARD ************5678" ✔
+order matters: Trimmed(Masked(Plain))                      "****7766" ✔
+
+=== Proxy ===
+creating the proxy loads nothing                           0 ✔
+access control                                             threw SecurityException ✔
+first access loads                                         "report-Q4 loads=1" ✔
+second access reuses the real object                       1 ✔
+
+=== Composite ===
+size() of the whole tree                                   550 ✔
+
+=== Facade ===
+happy path: shipped TRACK-417                              ✔
+out of stock                                               "out of stock" ✔
+payment declined                                           "payment declined" ✔
+
+=== Flyweight ===
+27 placed glyphs share 13 Glyph objects (one per distinct char) 13 ✔
+same glyph object reused for every 'l'                     true ✔
+JDK flyweight: Integer.valueOf cache                       true ✔
+
+=== Bridge ===
+2 shapes × 2 renderers without 4 subclasses                "O(2.0)[3.0] | <circle r=2.0/><rect w=3.0/>" ✔
+
+checks passed: 15, failed: 0  ✔ ALL OK

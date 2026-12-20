@@ -1,0 +1,4 @@
+swiss        -> w
+leetcode     -> l
+aabb         -> null
+programming  -> p

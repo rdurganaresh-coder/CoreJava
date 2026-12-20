@@ -1,0 +1,19 @@
+
+=== 1. The leaky version ===
+skills changed from outside                                2 ✔
+joined date changed through the getter                     ✔
+
+=== 2. The correct classic version ===
+skills unaffected by the caller's list                     [java] ✔
+joined unaffected (copy in + copy out)                     0 ✔
+skills().add(...)                                          threw UnsupportedOperationException ✔
+ratings().put(...)                                         threw UnsupportedOperationException ✔
+withSkill returns a new object; original unchanged         "[java] / [java, kotlin]" ✔
+validation in the constructor                              threw IllegalArgumentException ✔
+
+=== 3. The record version ===
+compact constructor copied the list                        [spring] ✔
+records get equals/hashCode/toString                       EmployeeRecord[name=Anu, joined=2020-01-01, skills=[spring]] ✔
+toString                                                   "EmployeeRecord[name=Anu, joined=2020-01-01, skills=[spring]]" ✔
+
+checks passed: 11, failed: 0  ✔ ALL OK

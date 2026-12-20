@@ -1,0 +1,58 @@
+===== HashSet =====
+add(Apple)                           true
+add(Apple) again                     false  (duplicate rejected)
+set (no order guaranteed)            [null, Apple, Cherry, Banana]
+contains(Banana)                     true
+remove(null)                         true
+size()                               3
+
+===== Set algebra =====
+A=[1, 2, 3, 4] B=[5, 4, 3]           
+union (addAll)                       [1, 2, 3, 4, 5]
+intersection (retainAll)             [3, 4]
+difference (removeAll)               [1, 2]
+subset containsAll([1,2])            true
+
+===== equals/hashCode matter =====
+record Point size                    1
+BadPoint (no equals) size            2
+
+===== LinkedHashSet =====
+insertion order, dups removed        [B, A, C]
+re-add B (position unchanged)        [B, A, C]
+addFirst(C) moves it                 [C, B, A]
+getFirst / getLast                   C / A
+reversed()                           [A, B, C]
+dedupe keeping order                 [5, 1, 2, 9]
+
+===== TreeSet (sorted) =====
+sorted                               [10, 20, 30, 40, 50]
+first() / last()                     10 / 50
+lower(30)  (<)                       20
+floor(30)  (<=)                      30
+ceiling(35)(>=)                      40
+higher(30) (>)                       40
+floor(5) (none)                      null
+headSet(30)                          [10, 20]
+headSet(30, true)                    [10, 20, 30]
+tailSet(30)                          [30, 40, 50]
+tailSet(30, false)                   [40, 50]
+subSet(20, 40)                       [20, 30]
+subSet(20,true,40,true)              [20, 30, 40]
+descendingSet()                      [50, 40, 30, 20, 10]
+pollFirst()                          10 -> [20, 30, 40, 50]
+pollLast()                           50 -> [20, 30, 40]
+comparator() (natural)               null
+add(null)                            NullPointerException
+
+===== TreeSet with Comparator =====
+by length only (cc LOST!)            [b, aa, ddd]
+length then alpha                    [b, aa, cc, ddd]
+CASE_INSENSITIVE_ORDER               [java, kotlin]
+
+===== EnumSet =====
+of(SAT, SUN)                         [SAT, SUN]
+complementOf(weekend)                [MON, TUE, WED, THU, FRI]
+range(MON, WED)                      [MON, TUE, WED]
+allOf                                [MON, TUE, WED, THU, FRI, SAT, SUN]
+noneOf                               []

@@ -1,0 +1,4 @@
+synchronized + wait/notifyAll    sum exact, no duplicates ✔  (371 ms)
+ReentrantLock + 2 Conditions     sum exact, no duplicates ✔  (168 ms)
+Semaphores (empty/full/mutex)    sum exact, no duplicates ✔  (358 ms)
+ArrayBlockingQueue               sum exact, no duplicates ✔  (213 ms)

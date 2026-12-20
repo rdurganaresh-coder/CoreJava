@@ -1,0 +1,68 @@
+===== Collections: sorting & ordering =====
+sort                                     [1, 3, 3, 5, 7, 9]
+sort(reverseOrder())                     [9, 7, 5, 3, 3, 1]
+reverse                                  [1, 3, 3, 5, 7, 9]
+swap(0, last)                            [9, 3, 3, 5, 7, 1]
+sort then rotate(2)                      [7, 9, 1, 3, 3, 5]
+rotate(-2)                               [1, 3, 3, 5, 7, 9]
+shuffle(Random(42))                      [3, 1, 7, 9, 5, 3]
+
+===== Collections: searching =====
+sorted list                              [1, 3, 3, 5, 7, 9]
+binarySearch(7)                          4
+binarySearch(4) -> -(ins)-1              -4
+min / max                                1 / 9
+max(by comparator: closest to 6)         5
+frequency(3)                             2
+disjoint(n, [2,4])                       true
+indexOfSubList([3,5])                    2
+lastIndexOfSubList([3])                  2
+
+===== Collections: modifying =====
+addAll(list, a,b,a,c)                    [a, b, a, c]
+replaceAll(a -> z)                       [z, b, z, c]
+copy(dest(5), src)                       [z, b, z, c, -]
+fill(x)                                  [x, x, x, x, x]
+nCopies(3, "hi")                         [hi, hi, hi]
+
+===== Collections: wrappers =====
+unmodifiableList.add                     UnsupportedOperationException
+base changed -> view shows               [a, b]
+synchronizedList iterate in sync block   6
+checkedList add(Integer)                 ClassCastException
+
+===== Collections: empty / singleton =====
+emptyList / emptyMap                     [] / {}
+singletonList(x)                         [x]
+singleton(1)                             [1]
+singletonMap(k,v)                        {k=v}
+
+===== Collections: misc =====
+list(enumeration)                        [p, q]
+asLifoQueue poll()                       2
+newSetFromMap(LinkedHashMap)             [x]
+
+===== Arrays =====
+sort(int[])                              [1, 2, 5, 8, 9]
+binarySearch(a, 8)                       3
+copyOf(a, 7)                             [1, 2, 5, 8, 9, 0, 0]
+copyOfRange(a, 1, 3)                     [2, 5]
+fill(b, 5, 7, -1)                        [1, 2, 5, 8, 9, -1, -1]
+setAll(i -> i*i)                         [0, 1, 4, 9, 16]
+parallelPrefix(sum)                      [1, 3, 6, 10]
+equals(a, a.clone())                     true
+compare([1,2],[1,3])                     -1
+mismatch([1,2,3],[1,9,3])                1
+hashCode(a)                              29617316
+deepToString(2D)                         [[1, 2], [3, 4]]
+deepEquals                               true
+stream(a).sum()                          25
+sort(Integer[], reverseOrder)            [3, 2, 1]
+sort(String[], by length)                [fig, pear, banana]
+parallelSort                             [4, 6, 13, 34, 47, 48, 54, 78, 85, 88]
+
+===== Arrays.asList gotchas =====
+asList.set writes to array               [CHANGED, y, z]
+asList.add                               UnsupportedOperationException
+Arrays.asList(int[]).size()              1  <- List<int[]>!
+Arrays.stream(int[]).boxed().toList()    [1, 2, 3]

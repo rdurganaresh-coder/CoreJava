@@ -1,0 +1,70 @@
+===== Constructors =====
+new ArrayList<>(List.of(x,y))          [x, y]
+
+===== Adding =====
+add(e) x3                              [Java, Python, C]
+add(1, "Go")                           [Java, Go, Python, C]
+addAll(collection)                     [Java, Go, Python, C, Rust, Kotlin]
+addAll(0, collection)                  [JS, Java, Go, Python, C, Rust, Kotlin]
+addFirst / addLast (Java 21)           [Zig, JS, Java, Go, Python, C, Rust, Kotlin, Swift]
+
+===== Accessing =====
+get(2)                                 Java
+getFirst() / getLast()                 Zig / Swift
+size()                                 9
+isEmpty()                              false
+contains("C")                          true
+indexOf("Go")                          3
+lastIndexOf("Go")                      9
+indexOf("Perl") (absent)               -1
+containsAll(List.of(Java,C))           true
+
+===== Updating =====
+set(0, Zig2) returned                  Zig -> [Zig2, JS, Java, Go, Python, C, Rust, Kotlin, Swift, Go]
+replaceAll(toUpperCase)                [ZIG2, JS, JAVA, GO, PYTHON, C, RUST, KOTLIN, SWIFT, GO]
+sort(null)                             [C, GO, GO, JAVA, JS, KOTLIN, PYTHON, RUST, SWIFT, ZIG2]
+sort(by length, then reverse)          [C, JS, GO, GO, ZIG2, RUST, JAVA, SWIFT, PYTHON, KOTLIN]
+
+===== Removing =====
+remove(0) returned                     C
+remove("GO") returned                  true
+after removes                          [JS, GO, ZIG2, RUST, JAVA, SWIFT, PYTHON, KOTLIN]
+removeFirst()                          JS
+removeLast()                           KOTLIN
+removeIf(len > 5)                      [GO, ZIG2, RUST, JAVA, SWIFT]
+removeAll([JAVA,RUST])                 [GO, ZIG2, SWIFT]
+retainAll([JAVA,RUST,NOPE])            [RUST, JAVA]
+
+===== remove(int) vs remove(Object) trap =====
+nums.remove(1) -> index 1              [10, 30, 1]
+nums.remove(Integer.valueOf(1))        [10, 30]
+
+===== subList (a VIEW) =====
+subList(1,4)                           [2, 3, 4]
+view.set(0,99) -> base                 [1, 99, 3, 4, 5, 6]
+view.clear() -> base                   [1, 5, 6]
+
+===== reversed() view (Java 21) =====
+reversed()                             [3, 2, 1]
+
+===== Capacity =====
+ensureCapacity / trimToSize            [one] (capacity is internal)
+
+===== Iteration (6 ways) =====
+1. index loop                          abbccc
+2. for-each                            abbccc
+3. iterator.remove() len==2            [a, ccc]
+4. listIterator backwards              ccca
+5. forEach                             accc
+6. stream filter len>1                 [ccc]
+
+===== Conversion & misc =====
+toArray(String[]::new)                 [a, ccc]
+toArray()                              [a, ccc]
+clone() (shallow)                      [a, ccc]
+equals(List.of(a, ccc))                true
+hashCode()                             102275
+clear() -> isEmpty()                   true
+
+===== ConcurrentModificationException demo =====
+for-each + list.remove()               -> ConcurrentModificationException

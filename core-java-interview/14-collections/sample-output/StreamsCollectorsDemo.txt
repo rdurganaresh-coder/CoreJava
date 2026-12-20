@@ -1,0 +1,35 @@
+===== Basic pipeline =====
+IT names, salary desc                  [Farhan, Asha, Chitra]
+count age > 30                         3
+anyMatch salary > 125                  true
+allMatch age > 20                      true
+max salary                             Farhan
+total salary (reduce)                  580.0
+distinct depts                         [IT, HR, Sales]
+skip(2).limit(2)                       [Chitra, Dev]
+
+===== toList / toSet / toCollection / toMap =====
+toSet(depts)                           [Sales, HR, IT]
+toCollection(TreeSet::new)             [Asha, Bharat, Chitra, Dev, Esha, Farhan]
+toMap(name -> salary)                  {Chitra=95.0, Farhan=130.0, Asha=120.0, Dev=70.0, Esha=85.0, Bharat=80.0}
+toMap(dept, salary, max, TreeMap)      {HR=85.0, IT=130.0, Sales=70.0}
+toMap duplicate key                    IllegalStateException
+
+===== groupingBy =====
+groupingBy(dept)                       {HR=[Bharat, Esha], IT=[Asha, Chitra, Farhan], Sales=[Dev]}
+groupingBy(dept, counting)             {Sales=1, HR=2, IT=3}
+groupingBy(dept, averaging)            {Sales=70.0, HR=82.5, IT=115.0}
+groupingBy(dept, summing)              {Sales=70.0, HR=165.0, IT=345.0}
+groupingBy(dept, maxBy)                {Sales=Dev, HR=Esha, IT=Farhan}
+groupingBy(dept, filtering age<35)     {Sales=[], HR=[Esha], IT=[Asha, Chitra]}
+
+===== partitioningBy / joining / summarizing =====
+partitioningBy(salary >= 90)           {false=[Bharat, Dev, Esha], true=[Asha, Chitra, Farhan]}
+joining                                [Asha, Bharat, Chitra, Dev, Esha, Farhan]
+summarizingDouble                      min=70 max=130 avg=96.67 sum=580 n=6
+teeing(min, max) (Java 12)             26..45
+
+===== flatMap & word frequency =====
+flatMap                                [1, 2, 3, 4, 5]
+word frequency (LinkedHashMap)         {to=2, be=2, or=1, not=1, that=1, is=1, the=1, question=1}
+top 2 words                            [to=2, be=2]

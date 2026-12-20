@@ -1,0 +1,46 @@
+Q1  list[10,20,30].remove(1)                                       => [10, 30]
+Q2  Set<Short> add(i); remove(i - 1) for 0..99 → size              => 100
+Q3  list.get(0) == list.get(1)  (127)                              => true
+Q4  list.get(2) == list.get(3)  (128)                              => false
+Q5  for-each remove "b" from [a,b,c]                               => no exception [a, c]
+Q6  for-each remove "a" from [a,b,c]                               => ConcurrentModificationException
+Q7  Arrays.asList(x,y).add(z)                                      => UnsupportedOperationException
+Q8  Arrays.asList(x,y).set(0,z)                                    => no exception [z, y]
+Q9  Arrays.asList(new int[]{1,2,3}).size()                         => 1
+Q10 List.of(1,2).contains(null)                                    => NullPointerException
+Q11 new ArrayList<>(List.of(1)).contains(null)                     => false
+Q12 HashSet<int[]> add {1} twice → size                            => 2
+Q13 HashSet<List> add List.of(1), ArrayList(1) → size              => 1
+Q14 mutate key after put → map.get(key)                            => null
+Q15                     → map.containsValue("v")                   => true
+Q16 TreeSet(by length).addAll(one,two,three,four)                  => [one, four, three]
+Q17 TreeSet(CASE_INSENSITIVE).add(Java); contains(JAVA)            => true
+Q18 HashSet{1.0,1.00}.size / TreeSet{1.0,1.00}.size                => 2 / 1
+Q19 new PriorityQueue<>(5,1,4,2,3).toString()                      => [1, 2, 4, 5, 3]
+Q20 map.put(a,1) then put(a,2) returns                             => null, 1
+Q21 HashMap.put(null, 1); get(null)                                => no exception → 1
+Q22 Hashtable.put(null, 1)                                         => NullPointerException
+Q23 ConcurrentHashMap.put(k, null)                                 => NullPointerException
+Q24 TreeMap.put(null, 1)                                           => NullPointerException
+Q25 Stream.of("a").collect(toMap(k->k, v->null))                   => NullPointerException
+Q26 Stream.of("a","a").collect(toMap(k->k, v->1))                  => IllegalStateException
+Q27 unmodifiableList(base); base.add(b) → view                     => [a, b]
+Q28 subList then parent.add → sub.size()                           => ConcurrentModificationException
+Q29 iterator.next(); remove(); remove()                            => IllegalStateException
+Q30 new ArrayDeque<>().offer(null)                                 => NullPointerException
+Q31 new LinkedList<>().offer(null)                                 => no exception
+Q32 Stack push 1,2,3 toString / ArrayDeque push 1,2,3              => [1, 2, 3] / [3, 2, 1]
+Q33 Set.of(1, 1)                                                   => IllegalArgumentException
+Q34 LinkedHashMap put a,b,a → order                                => {a=3, b=2}
+Q35 Collections.emptyList().add(x)                                 => UnsupportedOperationException
+Q36 COW [1,2]: for (i : cow) cow.add(i)                            => [1, 2, 1, 2]
+Q37 CHM.computeIfAbsent(a, k -> { chm.computeIfAbsent(a,..) })     => IllegalStateException
+Q38 HashMap.computeIfAbsent(a, k -> {hm.put(b,2); ..})             => ConcurrentModificationException
+Q39 new ArrayList<>(List.of(1,2)).equals(new LinkedList<>(List.of(1,2))) => true
+Q40 new HashSet<>(Set.of(1,2)).equals(new TreeSet<>(Set.of(2,1)))  => true
+Q41 List.of(1,2).equals(Set.of(1,2))                               => false
+Q42 sort [bb,a,cc,d,aa] by length (stable?)                        => [a, d, bb, cc, aa]
+Q43 Collections.binarySearch([3,1,2], 3) (unsorted!)               => -4
+Q44 map.keySet().remove(a) → map                                   => {b=2}
+Q45 for (k : map.keySet()) map.put(k, 0)  (existing keys)          => no exception
+Q46 arr[0]="Z" after Arrays.asList(arr) → list                     => [Z, b]
